@@ -1,0 +1,35 @@
+# 千星奇域资产中心
+
+开发者分享的千星奇域关卡（GIL）和节点图（GIA）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/)
+
+## 分享作品
+
+在[分享页](https://savormundane.github.io/miliastra-wonderland-hub/share.html)填好信息，或直接[打开分享表单](https://github.com/savormundane/miliastra-wonderland-hub/issues/new?template=share.yml)，把 GIL 或 GIA 打成 `.zip` 拖进去提交。需要一个 GitHub 账号。
+
+分享的作品是**公开**的，其他开发者可以下载、使用和修改。版权归作者。
+
+## 上架流程
+
+1. **自动检查。** 提交或编辑分享帖后，Actions 用[千星奇域开发插件](https://github.com/savormundane/miliastra-wonderland-plugin)的只读工具读取文件，在帖子里回复检查结果：节点图、信号、结构体、脚本挂载的数量，以及结构审计。插件读不出的文件不影响上架，详情页会注明「未检查」。
+2. **人工审核。** 维护者看过检查结果和文件后，打上「通过」标签。
+3. **上架。** Actions 再检查一次，确认文件和审核时是同一份，然后提交到 `assets/编号/`，更新网站并关闭分享帖。
+
+编辑分享帖会重新检查，已有的「通过」标签会被撤掉，需要重新审核。
+
+## 标签
+
+| 标签 | 含义 |
+| --- | --- |
+| 分享 | 分享表单自动加上，只有带这个标签的帖子会被检查 |
+| 待审核 | 自动检查通过，等维护者看 |
+| 需修改 | 自动检查发现问题，作者编辑后会重新检查 |
+| 通过 | 维护者确认可以上架 |
+| 已上架 | 已提交并更新网站 |
+
+## 维护
+
+- `tools/hub.py`：检查（`check`）、准备上架文件（`stage`）、生成网站（`build`）。
+- `tools/test_hub.py`：离线测试，需要插件源码目录：`HUB_PLUGIN=插件目录 python -B tools/test_hub.py`。
+- 检查和准备上架的任务只有读权限；有写权限的任务只提交已经准备好的文件，不运行分享的内容。
+
+资产中心不是米哈游官方项目。

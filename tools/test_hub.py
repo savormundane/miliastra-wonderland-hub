@@ -1,0 +1,124 @@
+"""Offline tests: python -B tools/test_hub.py PLUGIN_DIR (the plugin checkout, for its native reader)."""
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).parent))
+import hub  # noqa: E402
+
+PLUGIN = Path(os.environ.get('HUB_PLUGIN', '../miliastra-wonderland-plugin')).resolve()
+SAMPLE = PLUGIN / 'samples/creator-demos/gil/entrance.gil'
+ZIP_URL = 'https://github.com/user-attachments/files/123456/level.zip'
+IMAGE_URL = 'https://github.com/user-attachments/assets/0f8fad5b-d9cb-469f-a165-70867728950e'
+PNG = b'\x89PNG\r\n\x1a\n' + b'\0' * 32
+
+
+def body(**changes):
+    fields = {
+        '作品名称': '宝石消除', '类型': 'GIL 关卡', '千星版本': '7.2', '简介': '三消玩法，带连击计分。',
+        '用法': '_No response_', '署名': '_No response_', '文件': f'[level.zip]({ZIP_URL})',
+        '截图': f'<img src="{IMAGE_URL}">', '确认': '- [X] 这是我的作品\n- [X] 我同意',
+    }
+    fields.update(changes)
+    return '\n\n'.join(f'### {k}\n\n{v}' for k, v in fields.items())
+
+
+def archive(files):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w') as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+    return buffer.getvalue()
+
+
+class HubTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.zip = archive({'宝石消除/level.gil': SAMPLE.read_bytes(), '宝石消除/说明.txt': '先导入'})
+
+    def fake(self, url, limit):
+        data = self.zip if url == ZIP_URL else PNG
+        if len(data) > limit:
+            raise hub.Refused('too big')
+        return data
+
+    def run_check(self, text):
+        with patch.object(hub, 'download', self.fake):
+            return hub.check(text, 'someone', PLUGIN, sys.executable, self.tmp / 'work')
+
+    def test_form_parsing_and_defaults(self):
+        submission, problems = hub.read_submission(body(), 'someone')
+        self.assertEqual(problems, [])
+        self.assertEqual((submission['author'], submission['usage'], submission['zip_url']), ('someone', '', ZIP_URL))
+        self.assertEqual(submission['images'], [IMAGE_URL])
+
+    def test_missing_answers_are_reported_together(self):
+        _, problems = hub.read_submission(body(作品名称='', 类型='其他', 文件='没传', 确认='- [ ] a\n- [X] b'), 'x')
+        self.assertEqual(len(problems), 4)
+
+    def test_good_share_reads_the_native_file(self):
+        report = self.run_check(body())
+        self.assertEqual(report['status'], 'ok', report['problems'])
+        level = next(f for f in report['files'] if f['name'] == 'level.gil')
+        self.assertTrue(level['readable'])
+        self.assertEqual(level['audit']['status'], 'passed')
+        text = hub.comment(report)
+        self.assertIn('自动检查：通过', text)
+        self.assertEqual(hub.reviewed_digest([{'user': {'login': 'github-actions[bot]'}, 'body': text}]),
+                         report['zip']['sha256'])
+
+    def test_unsafe_or_unexpected_archives_are_refused(self):
+        for files in ({'../evil.gil': b'x'}, {'a.exe': b'x', 'b.gil': b'x'}, {'readme.txt': b'x'},
+                      {'a/x.gil': b'1', 'b/x.gil': b'2'}):
+            self.zip = archive(files)
+            report = self.run_check(body())
+            self.assertEqual(report['status'], 'needs_changes', files)
+        self.zip = b'not a zip'
+        self.assertIn('打不开', ' '.join(self.run_check(body())['problems']))
+
+    def test_unreadable_native_file_still_passes_but_is_marked(self):
+        self.zip = archive({'broken.gia': b'\0' * 64})
+        report = self.run_check(body(类型='GIA 节点图或资源'))
+        self.assertEqual(report['status'], 'ok')
+        self.assertFalse(report['files'][0]['readable'])
+        self.assertIn('插件暂时读不出', hub.comment(report))
+
+    def test_only_a_bot_comment_counts_as_review(self):
+        forged = '<!-- hub-report {"status": "ok", "zip_sha256": "abc"} -->'
+        self.assertIsNone(hub.reviewed_digest([{'user': {'login': 'someone'}, 'body': forged}]))
+
+    def test_stage_refuses_a_file_replaced_after_review_and_builds_site(self):
+        report = self.run_check(body())
+        with patch.object(hub, 'download', self.fake):
+            with self.assertRaises(hub.Refused):
+                hub.stage(body(), 'someone', 7, 'f' * 64, PLUGIN, sys.executable, self.tmp / 'a')
+            meta = hub.stage(body(), 'someone', 7, report['zip']['sha256'], PLUGIN, sys.executable, self.tmp / 'b')
+        self.assertEqual(meta['screenshots'], ['shot1.png'])
+        item = self.tmp / 'b/assets/7'
+        self.assertEqual(sorted(p.name for p in item.iterdir()), ['7.zip', 'meta.json', 'shot1.png'])
+        hostile = json.loads((item / 'meta.json').read_text(encoding='utf-8'))
+        hostile['name'] = '<script>alert(1)</script>'
+        (item / 'meta.json').write_text(json.dumps(hostile, ensure_ascii=False), encoding='utf-8')
+        with patch.object(hub, 'ROOT', self.tmp / 'b'):
+            self.assertEqual(hub.build(self.tmp / 'site'), 1)
+        page = (self.tmp / 'site/item/7.html').read_text(encoding='utf-8')
+        self.assertNotIn('<script>alert', page)
+        self.assertIn('&lt;script&gt;', (self.tmp / 'site/index.html').read_text(encoding='utf-8'))
+        self.assertTrue((self.tmp / 'site/assets/7/7.zip').is_file())
+
+    def test_empty_hub_builds(self):
+        with patch.object(hub, 'ROOT', self.tmp):
+            self.assertEqual(hub.build(self.tmp / 'site'), 0)
+        self.assertIn('还没有作品', (self.tmp / 'site/index.html').read_text(encoding='utf-8'))
+
+
+if __name__ == '__main__':
+    unittest.main()

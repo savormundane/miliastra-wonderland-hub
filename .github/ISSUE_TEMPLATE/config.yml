@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 浏览资产中心
+    url: https://savormundane.github.io/miliastra-wonderland-hub/
+    about: 看看其他开发者分享的关卡和节点图。
+  - name: 插件的问题和建议
+    url: https://github.com/savormundane/miliastra-wonderland-plugin/issues
+    about: 插件本身的报错、使用问题和功能建议，请到插件仓库提。

@@ -1,0 +1,69 @@
+name: 分享作品
+description: 把千星奇域的关卡或节点图公开分享到资产中心
+title: "分享："
+labels: ["分享"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        分享的作品会**公开**在资产中心，其他开发者可以下载、使用和修改。提交后会自动检查文件，维护者看过后上架。上架前可以随时编辑或关闭这个 Issue。
+  - type: input
+    id: name
+    attributes:
+      label: 作品名称
+      placeholder: 例如：宝石消除
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - GIL 关卡
+        - GIA 节点图或资源
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 千星版本
+      description: 做这个作品时用的千星奇域版本，不确定可以不填。
+      placeholder: 例如 7.2
+  - type: textarea
+    id: description
+    attributes:
+      label: 简介
+      description: 这是什么玩法、有什么特别的地方。
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: 用法
+      description: 可选。比如节点图要挂到哪个对象上、有什么需要先准备的。
+  - type: input
+    id: author
+    attributes:
+      label: 署名
+      description: 可选。不填就用你的 GitHub 用户名。
+  - type: textarea
+    id: file
+    attributes:
+      label: 文件
+      description: 把 .gil 或 .gia 打包成一个 .zip，拖进这里。GitHub 不接受直接上传 .gil、.gia。压缩包里也可以放说明文字或图片。
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图
+      description: 可选，最多 4 张编辑器或游戏内截图，会显示在资产中心。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 这是我的作品，或者我有权分享它。
+          required: true
+        - label: 我同意其他开发者下载、使用和修改这个作品。
+          required: true

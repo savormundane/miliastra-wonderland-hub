@@ -1,0 +1,32 @@
+name: 测试
+
+on:
+  push:
+    branches: [main]
+    paths: ['tools/**', '.github/**']
+  pull_request:
+    paths: ['tools/**', '.github/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: savormundane/miliastra-wonderland-plugin
+          ref: main
+          path: plugin
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - run: python -B tools/test_hub.py
+        env:
+          HUB_PLUGIN: plugin
+      - run: python -B tools/hub.py build --out _site
