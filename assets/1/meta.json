@@ -1,0 +1,80 @@
+{
+  "id": 1,
+  "name": "碰碰车大乱斗",
+  "kind": "GIL 关卡",
+  "version": "7.2",
+  "description": "简单的碰碰车游戏",
+  "usage": "",
+  "author": "cxsimpact",
+  "login": "cxsimpact",
+  "issue": "https://github.com/savormundane/miliastra-wonderland-hub/issues/1",
+  "published": "2026-12-15",
+  "upload_sha256": "855f5ae3c78bef9c5f2e720ec6e66101cccb870f6b086574701e779ae028bc1d",
+  "files": [
+    {
+      "name": "ppc.gil",
+      "size": 4870276,
+      "sha256": "9f55b2ccd943aaf272e4af47b89b4cb7df98d3a53be039e708413df14ab79506",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "关卡实体_碰碰车_主逻辑",
+          "nodes": 519
+        },
+        {
+          "name": "玩家模板_碰碰车_交互",
+          "nodes": 253
+        },
+        {
+          "name": "角色模板_碰碰车_碰撞击退",
+          "nodes": 318
+        },
+        {
+          "name": "金币元件_碰碰车_拾取",
+          "nodes": 119
+        },
+        {
+          "name": "永远返回假",
+          "nodes": 2
+        },
+        {
+          "name": "超级跳道具元件_碰碰车_拾取",
+          "nodes": 38
+        },
+        {
+          "name": "减速道具元件_碰碰车_拾取",
+          "nodes": 44
+        },
+        {
+          "name": "大爆炸道具元件_碰碰车_拾取",
+          "nodes": 38
+        },
+        {
+          "name": "角色技能_碰碰车_冲刺",
+          "nodes": 12
+        },
+        {
+          "name": "角色技能_碰碰车_大爆炸",
+          "nodes": 7
+        },
+        {
+          "name": "出界检测元件_碰碰车_出界",
+          "nodes": 35
+        },
+        {
+          "name": "本地过滤器",
+          "nodes": 9
+        }
+      ],
+      "graph_count": 12,
+      "composite_count": 0,
+      "signal_count": 1,
+      "structure_count": 0,
+      "entity_count": 46,
+      "mount_count": 19,
+      "path": "assets/1/ppc.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}
