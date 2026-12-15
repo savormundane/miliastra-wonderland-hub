@@ -1,6 +1,6 @@
 # 千星奇域资产中心
 
-开发者分享的千星奇域关卡（GIL）和节点图（GIA）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/) · [English](README.en.md)
+开发者分享的千星奇域关卡、资产和节点图（GIL、GIA文件）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/) · [English](README.en.md)
 
 ## 分享作品
 

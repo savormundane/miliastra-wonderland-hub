@@ -1,6 +1,6 @@
 # Miliastra Wonderland Asset Hub
 
-Miliastra Wonderland levels (GIL) and node graphs (GIA) shared by developers. Browse and download: [Asset Hub](https://savormundane.github.io/miliastra-wonderland-hub/en/) · [简体中文](README.md)
+Miliastra Wonderland levels, assets and node graphs (GIL and GIA files) shared by developers. Browse and download: [Asset Hub](https://savormundane.github.io/miliastra-wonderland-hub/en/) · [简体中文](README.md)
 
 ## Share your work
 
