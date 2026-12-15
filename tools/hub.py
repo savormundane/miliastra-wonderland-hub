@@ -324,8 +324,7 @@ def reviewed_digest(comments):
 # 页头、页脚和配色跟插件网站一致，看起来是插件网站的「资产中心」一栏。中文在根目录，英文在 en/ 下。
 
 CSS = '''
-:root{color-scheme:light dark;--navy:#181D46;--night:linear-gradient(135deg,#102C5A 0%,#181D46 46%,#381F56 100%);--teal:#2CE0C2;--gold:#FFC341;--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#181D46,#eceef8);--mut:light-dark(#4f5478,#aab0cf);--line:light-dark(#e1e4f0,#2b3360);--soft:light-dark(#f4f5fb,#19203f);--acc:light-dark(#00806F,var(--teal))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--navy:#181D46;--night:linear-gradient(135deg,#102C5A 0%,#181D46 46%,#381F56 100%);--teal:#2CE0C2;--gold:#FFC341;--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#181D46,#eceef8);--mut:light-dark(#4f5478,#aab0cf);--line:light-dark(#e1e4f0,#2b3360);--soft:light-dark(#f4f5fb,#19203f);--acc:light-dark(#00806F,var(--teal))}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -344,18 +343,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .tools a:hover,.tools button:hover{color:#fff;border-color:var(--teal)}
 .tools .menu{display:none}
 .tools svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.theme .sun,:root[data-theme=dark] .theme .moon{display:none}:root[data-theme=dark] .theme .sun{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .moon{display:none}:root:not([data-theme=light]) .theme .sun{display:block}}
-.hero{background:var(--night);color:#fff;padding:56px 0 60px}
-.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 18px;text-wrap:balance}
-.hero p{color:#d9dcf0;margin:0 0 26px;max-width:36em}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--teal);margin-bottom:12px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;border:0;font-family:inherit;font-size:17px;cursor:pointer}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--teal)}
 .btn:hover{color:var(--navy);filter:brightness(1.05)}.btn.ghost:hover{color:#fff;background:rgba(44,224,194,.12)}
 main{padding:40px 0 72px}
-.doc{max-width:780px}
+.doc>*,.intro{max-width:786px}.intro{margin-bottom:28px}.intro .lead{margin-bottom:22px}
+.btn.sub{flex-direction:column;justify-content:center;gap:2px;line-height:1.3;padding:7px 22px;text-align:center}.btn small{font-size:12px;font-weight:500;text-wrap:balance}
 .page h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2;margin:0 0 14px;text-wrap:balance}
 .lead{font-size:18px;color:var(--mut);margin:0 0 20px}
 h2{font-size:26px;line-height:1.3;margin:44px 0 14px;text-wrap:balance}
@@ -393,7 +387,7 @@ form .btn{margin-top:22px}
 footer{background:var(--navy);color:#c4c8e3;font-size:14px;padding:28px 0}
 footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:baseline}
 footer .cols{display:flex;flex-wrap:wrap;gap:10px 28px}footer nav{display:flex;flex-wrap:wrap;gap:4px 8px;color:#7d84b0}footer a{color:#fff}
-@media(max-width:700px){.nav .w{column-gap:8px;padding:0 16px}.nav .brand{font-size:15px;gap:8px}.nav img{width:26px;height:26px}.tools{gap:4px}.tools a,.tools button{min-width:32px;padding:0 6px}.tools{order:1}.js .tools .menu{display:inline-flex}.links{order:2;flex-basis:100%;flex-direction:column;gap:0;padding:0 0 10px;overflow:visible}.js .links{display:none}.js .nav.open .links{display:flex}.links a{font-size:15px;padding:11px 2px;border-bottom:0;border-top:1px solid #2b3360}.links a[aria-current]{color:var(--gold)}.hero{padding:32px 0 40px}.hero .btns{display:grid;grid-template-columns:minmax(0,1fr)}.hero .btn{justify-content:center;text-align:center}main{padding:28px 0 56px}h2{font-size:23px}th,td{padding:10px 12px}.box{padding:14px 16px}form .btn{width:100%;justify-content:center}.files thead{display:none}.files tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px;border-bottom:1px solid var(--line)}.files tr:last-child{border-bottom:0}.files td{border:0;padding:3px 0;min-width:0}.files td:first-child,.files td.na{grid-column:1/-1}.files td[data-label]::before{content:attr(data-label) ' ';color:var(--mut);font-size:14px}}
+@media(max-width:700px){.nav .w{column-gap:8px;padding:0 16px}.nav .brand{font-size:15px;gap:8px}.nav img{width:26px;height:26px}.tools{gap:4px}.tools a,.tools button{min-width:32px;padding:0 6px}.tools{order:1}.js .tools .menu{display:inline-flex}.links{order:2;flex-basis:100%;flex-direction:column;gap:0;padding:0 0 10px;overflow:visible}.js .links{display:none}.js .nav.open .links{display:flex}.links a{font-size:15px;padding:11px 2px;border-bottom:0;border-top:1px solid #2b3360}.links a[aria-current]{color:var(--gold)}.intro .btns{display:grid;grid-template-columns:minmax(0,1fr)}.intro .btn{justify-content:center;text-align:center}main{padding:28px 0 56px}h2{font-size:23px}th,td{padding:10px 12px}.box{padding:14px 16px}form .btn{width:100%;justify-content:center}.files thead{display:none}.files tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px;border-bottom:1px solid var(--line)}.files tr:last-child{border-bottom:0}.files td{border:0;padding:3px 0;min-width:0}.files td:first-child,.files td.na{grid-column:1/-1}.files td[data-label]::before{content:attr(data-label) ' ';color:var(--mut);font-size:14px}}
 @media(max-width:420px){.bx{display:none}}
 @media(max-width:340px){.nav .brand img{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -408,22 +402,6 @@ JS = '''
     var open = !nav.classList.contains('open');
     nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
   });
-})();
-// 深色和浅色切换，和插件网站共用同一个记录。默认跟随系统；没有脚本时按钮不显示。
-(function () {
-  var b = document.querySelector('.theme'), root = document.documentElement;
-  if (!b) return;
-  var dark = window.matchMedia('(prefers-color-scheme: dark)');
-  function current() { return root.dataset.theme || (dark.matches ? 'dark' : 'light'); }
-  function label() { b.setAttribute('aria-pressed', current() === 'dark'); }
-  b.hidden = false; label();
-  b.addEventListener('click', function () {
-    var next = current() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
-  });
-  if (dark.addEventListener) dark.addEventListener('change', label);
 })();
 // 首页按类型筛选。
 (function () {
@@ -451,11 +429,8 @@ JS = '''
 })();
 '''
 
-THEME_BOOT = ("<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');"
-              "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>")
-THEME_ICONS = ('<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
-               '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
-               '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+# 页面绘制前标记脚本可用，手机菜单按钮据此显示。
+JS_BOOT = "<script>document.documentElement.classList.add('js');</script>"
 MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 PLUGIN_GH = 'https://github.com/savormundane/miliastra-wonderland-plugin'
 
@@ -464,16 +439,16 @@ UI = {
     'zh': dict(
         html_lang='zh-CN', dir='', brand='千星奇域开发插件', site='千星奇域资产中心',
         nav=[('install.html', '安装'), ('tutorials/', '教程'), ('glossary.html', '名词解释'), ('faq.html', '常见问题')],
-        hub='资产中心', nav_label='主导航', crumbs_label='位置', switch='EN', switch_name='English', switch_lang='en',
-        theme='切换深色或浅色模式', menu='菜单',
+        hub='资产中心', home='首页', nav_label='主导航', crumbs_label='位置', switch='EN', switch_name='English', switch_lang='en',
+        menu='菜单',
         footer='作品由开发者分享，版权归各自作者。下载即表示你会按作者同意的范围使用和修改。插件和资产中心都不是米哈游官方项目。',
         f_hub=('资产中心', '全部作品', '分享作品', '源码'), f_plugin=('插件', '插件网站', '安装', '教程'),
         kinds={k: k for k in KINDS}),
     'en': dict(
         html_lang='en', dir='en/', brand='Miliastra Wonderland<span class="bx"> Plugin</span>', site='Miliastra Wonderland Asset Hub',
         nav=[('install.html', 'Install'), ('tutorials/', 'Tutorials'), ('glossary.html', 'Glossary'), ('faq.html', 'FAQ')],
-        hub='Asset Hub', nav_label='Main', crumbs_label='Breadcrumb', switch='中文', switch_name='简体中文', switch_lang='zh-CN',
-        theme='Toggle dark or light mode', menu='Menu',
+        hub='Asset Hub', home='Home', nav_label='Main', crumbs_label='Breadcrumb', switch='中文', switch_name='简体中文', switch_lang='zh-CN',
+        menu='Menu',
         footer='Works are shared by their developers, who keep the copyright. By downloading, you agree to use and modify them '
                'only as the author allows. Neither the plugin nor the Asset Hub is an official HoYoverse project.',
         f_hub=('Asset Hub', 'All works', 'Share your work', 'Source'), f_plugin=('Plugin', 'Plugin site', 'Install', 'Tutorials'),
@@ -500,14 +475,14 @@ def page(lang, path, title, body, description='', current=True):
     fh, fp = u['f_hub'], u['f_plugin']
     return f'''<!DOCTYPE html>
 <html lang="{u['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{THEME_BOOT}
+{JS_BOOT}
 <title>{e(title)}</title><meta name="description" content="{e(description or title)}">
 <link rel="canonical" href="{HUB_SITE}{u['dir']}{bare}">
 <link rel="alternate" hreflang="zh-CN" href="{HUB_SITE}{bare}"><link rel="alternate" hreflang="en" href="{HUB_SITE}en/{bare}"><link rel="alternate" hreflang="x-default" href="{HUB_SITE}{bare}">
 <meta name="theme-color" content="#181D46">
 <link rel="icon" href="{PLUGIN_SITE}img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css"></head><body>
-<header class="nav"><div class="w"><a class="brand" href="{plugin}"><img src="{PLUGIN_SITE}img/icon.svg" alt="" width="30" height="30"><span>{u['brand']}</span></a><nav class="links" id="nav-links" aria-label="{u['nav_label']}">{nav}<a href="{home}"{mark}>{u['hub']}</a><a href="{PLUGIN_GH}">GitHub</a></nav><div class="tools"><a class="lang" href="{switch}" hreflang="{u['switch_lang']}" lang="{u['switch_lang']}" title="{u['switch_name']}" aria-label="{u['switch_name']}">{u['switch']}</a><button class="theme" type="button" hidden aria-label="{u['theme']}" title="{u['theme']}">{THEME_ICONS}</button><button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{u['menu']}" title="{u['menu']}">{MENU_ICON}</button></div></div></header>
+<header class="nav"><div class="w"><a class="brand" href="{plugin}"><img src="{PLUGIN_SITE}img/icon.svg" alt="" width="30" height="30"><span>{u['brand']}</span></a><nav class="links" id="nav-links" aria-label="{u['nav_label']}">{nav}<a href="{home}"{mark}>{u['hub']}</a><a href="{PLUGIN_GH}">GitHub</a></nav><div class="tools"><a class="lang" href="{switch}" hreflang="{u['switch_lang']}" lang="{u['switch_lang']}" title="{u['switch_name']}" aria-label="{u['switch_name']}">{u['switch']}</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{u['menu']}" title="{u['menu']}">{MENU_ICON}</button></div></div></header>
 {body}
 <footer><div class="w"><span>{u['footer']}</span><div class="cols"><nav aria-label="{fh[0]}"><a href="{home}">{fh[1]}</a> · <a href="{home}share.html">{fh[2]}</a> · <a href="https://github.com/{REPO}">{fh[3]}</a></nav><nav aria-label="{fp[0]}"><a href="{plugin}">{fp[1]}</a> · <a href="{plugin}install.html">{fp[2]}</a> · <a href="{plugin}tutorials/">{fp[3]}</a></nav></div></div></footer>
 <script src="{up}site.js" defer></script>
@@ -518,7 +493,8 @@ def page(lang, path, title, body, description='', current=True):
 def crumbs(lang, depth, last):
     u = UI[lang]
     up = '../' * depth or './'
-    return f'<nav class="crumbs" aria-label="{u["crumbs_label"]}"><a href="{up}">{u["hub"]}</a> / {last}</nav>'
+    return (f'<nav class="crumbs" aria-label="{u["crumbs_label"]}"><a href="{PLUGIN_SITE}{u["dir"]}">{u["home"]}</a> / '
+            f'<a href="{up}">{u["hub"]}</a> / {last}</nav>')
 
 
 T = {
@@ -530,9 +506,9 @@ T = {
         note='「自动检查通过」只说明插件读得出文件、结构正常，没有在千星里试玩过。使用前请在编辑器里确认。',
         sha='SHA-256：', issue='有问题可以到<a href="{}">原始分享帖</a>留言。', shot='{} 截图 {}',
         all='全部 {}', empty='还没有作品。第一个分享的人会出现在这里。',
-        index_title='千星奇域资产中心', eyebrow='资产中心',
-        index_lead='开发者分享的关卡和节点图。下载后导入千星编辑器，或者交给装了插件的 AI 参考和改造。',
-        index_desc='千星奇域开发者分享的关卡和节点图，可以下载导入编辑器，或交给 AI 参考。', share_btn='分享你的作品',
+        index_title='千星奇域资产中心',
+        index_lead='开发者分享的关卡、资产和节点图（GIL、GIA文件）。下载后导入千星编辑器，或者交给装了插件的 AI 参考和改造。',
+        index_desc='千星奇域开发者分享的关卡、资产和节点图，可以下载导入编辑器，或交给 AI 参考。', share_btn='分享 GIL、GIA', share_sub='帮插件改进，也帮其他创作者',
         share_h1='分享你的作品', share_title='分享作品',
         share_lead='分享的作品会公开在资产中心，其他开发者可以下载、使用和修改。分享需要一个 GitHub 账号。',
         share_desc='把你的千星奇域关卡或节点图分享到资产中心。',
@@ -552,10 +528,10 @@ T = {
         note='"Passed automatic check" only means the plugin can read the file and its structure looks right. Nobody has played it in the game. Check it in the editor before you use it.',
         sha='SHA-256: ', issue='Questions or problems? Comment on the <a href="{}">original share post</a>.', shot='{} screenshot {}',
         all='All {}', empty='Nothing here yet. The first person to share will show up here.',
-        index_title='Miliastra Wonderland Asset Hub', eyebrow='Asset Hub',
-        index_lead='Levels and node graphs shared by developers. Download them into the Miliastra Wonderland editor, or give them to an AI with the plugin to learn from and adapt.',
-        index_desc='Levels and node graphs shared by Miliastra Wonderland developers. Import them into the editor or give them to an AI as a reference.',
-        share_btn='Share your work',
+        index_title='Miliastra Wonderland Asset Hub',
+        index_lead='Levels, assets and node graphs (GIL and GIA files) shared by developers. Download them into the Miliastra Wonderland editor, or give them to an AI with the plugin to learn from and adapt.',
+        index_desc='Levels, assets and node graphs shared by Miliastra Wonderland developers. Import them into the editor or give them to an AI as a reference.',
+        share_btn='Share GIL / GIA', share_sub='Help improve the plugin and other creators',
         share_h1='Share your work', share_title='Share your work',
         share_lead='Shared works are public on the Asset Hub, and other developers can download, use and modify them. You need a GitHub account to share.',
         share_desc='Share your Miliastra Wonderland level or node graph on the Asset Hub.',
@@ -637,10 +613,11 @@ def index_page(items, lang='zh'):
             f'<div class="empty">{t["empty"]}</div>')
     filters = (f'<div class="filters"><button type="button" data-k="" aria-pressed="true">{t["all"].format(len(items))}</button>{chips}</div>'
                if items else '')
-    body = f'''<section class="hero"><div class="w"><span class="eyebrow">{t["eyebrow"]}</span><h1>{t["index_title"]}</h1>
-<p>{t["index_lead"]}</p>
-<div class="btns"><a class="btn" href="share.html">{t["share_btn"]}</a></div></div></section>
-<main><div class="w">
+    body = f'''<main class="page"><div class="w"><div class="intro">
+<nav class="crumbs" aria-label="{u["crumbs_label"]}"><a href="{PLUGIN_SITE}{u["dir"]}">{u["home"]}</a></nav>
+<h1>{t["index_title"]}</h1>
+<p class="lead">{t["index_lead"]}</p>
+<div class="btns"><a class="btn sub" href="share.html"><span>{t["share_btn"]}</span><small>{t["share_sub"]}</small></a></div></div>
 {filters}
 {grid}
 </div></main>'''
