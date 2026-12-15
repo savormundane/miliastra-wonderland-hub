@@ -1,0 +1,239 @@
+{
+  "id": "official-15",
+  "category": "official",
+  "name": "造物投投乐",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「造物投投乐」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "造物投投乐.gil",
+      "size": 1203966,
+      "sha256": "cef2651164c10ade70e0b295eb03313d76369f5bb925effc100e4da42c950bb2",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【打手丘丘人】状态决策",
+          "nodes": 5
+        },
+        {
+          "name": "【丘丘人通用】游荡状态",
+          "nodes": 2
+        },
+        {
+          "name": "【打手丘丘人】普通攻击位移",
+          "nodes": 8
+        },
+        {
+          "name": "【打手丘丘人】普通攻击",
+          "nodes": 2
+        },
+        {
+          "name": "【打手丘丘人】追击状态",
+          "nodes": 25
+        },
+        {
+          "name": "【火箭丘丘人】状态决策",
+          "nodes": 5
+        },
+        {
+          "name": "【徒手丘丘暴徒】状态决策",
+          "nodes": 5
+        },
+        {
+          "name": "【火箭丘丘人】追击状态",
+          "nodes": 25
+        },
+        {
+          "name": "【火箭丘丘人】普通攻击",
+          "nodes": 14
+        },
+        {
+          "name": "【火箭丘丘人】普通攻击特效",
+          "nodes": 7
+        },
+        {
+          "name": "【角色技能】普通攻击",
+          "nodes": 2
+        },
+        {
+          "name": "【角色技能】通用-转向目标",
+          "nodes": 2
+        },
+        {
+          "name": "【角色技能】抓取",
+          "nodes": 23
+        },
+        {
+          "name": "【角色】抓取技能-服务器",
+          "nodes": 54
+        },
+        {
+          "name": "【角色】初始化",
+          "nodes": 37
+        },
+        {
+          "name": "【角色技能】投掷-瞄准",
+          "nodes": 2
+        },
+        {
+          "name": "【角色技能】投掷-发射",
+          "nodes": 29
+        },
+        {
+          "name": "【角色】投掷技能瞄准-服务器",
+          "nodes": 10
+        },
+        {
+          "name": "【角色】投掷技能发射-服务器",
+          "nodes": 37
+        },
+        {
+          "name": "【投掷攻击点】攻击生效",
+          "nodes": 10
+        },
+        {
+          "name": "【造物通用】受击检测",
+          "nodes": 27
+        },
+        {
+          "name": "【爆桶丘丘人】爆炸预警",
+          "nodes": 4
+        },
+        {
+          "name": "【爆桶丘丘人】爆炸",
+          "nodes": 2
+        },
+        {
+          "name": "【爆桶丘丘人】状态决策",
+          "nodes": 5
+        },
+        {
+          "name": "【持械丘丘暴徒】状态决策",
+          "nodes": 5
+        },
+        {
+          "name": "【爆桶丘丘人】追击状态",
+          "nodes": 25
+        },
+        {
+          "name": "【爆桶丘丘人】初始化",
+          "nodes": 31
+        },
+        {
+          "name": "【爆桶】爆炸-服务器",
+          "nodes": 15
+        },
+        {
+          "name": "【深渊法师】状态决策",
+          "nodes": 8
+        },
+        {
+          "name": "【雷深渊法师】初始化",
+          "nodes": 20
+        },
+        {
+          "name": "【深渊法师】游荡状态",
+          "nodes": 2
+        },
+        {
+          "name": "【深渊法师】追击状态",
+          "nodes": 29
+        },
+        {
+          "name": "【深渊法师】虚弱状态",
+          "nodes": 2
+        },
+        {
+          "name": "【雷深渊法师】普通攻击预警",
+          "nodes": 7
+        },
+        {
+          "name": "【雷深渊法师】普通攻击",
+          "nodes": 6
+        },
+        {
+          "name": "【雷深渊法师】虚弱结束",
+          "nodes": 5
+        },
+        {
+          "name": "【场景物件通用】受造物撞击",
+          "nodes": 17
+        },
+        {
+          "name": "【水深渊法师】初始化",
+          "nodes": 25
+        },
+        {
+          "name": "【水深渊法师】虚弱结束",
+          "nodes": 5
+        },
+        {
+          "name": "【水深渊法师】普通攻击预警",
+          "nodes": 7
+        },
+        {
+          "name": "【水深渊法师】普通攻击",
+          "nodes": 8
+        },
+        {
+          "name": "【水泡】命中检测",
+          "nodes": 31
+        },
+        {
+          "name": "【状态】水泡禁锢",
+          "nodes": 4
+        },
+        {
+          "name": "【通用】警戒特效",
+          "nodes": 6
+        },
+        {
+          "name": "【状态】被控制",
+          "nodes": 11
+        },
+        {
+          "name": "【刷怪点】初始化",
+          "nodes": 50
+        },
+        {
+          "name": "【关卡实体】生成关卡",
+          "nodes": 100
+        },
+        {
+          "name": "【终点电梯】完成关卡",
+          "nodes": 77
+        },
+        {
+          "name": "【起点电梯】碰撞检测",
+          "nodes": 5
+        },
+        {
+          "name": "【丘丘霜铠王】状态决策",
+          "nodes": 5
+        }
+      ],
+      "graph_count": 126,
+      "composite_count": 5,
+      "signal_count": 12,
+      "structure_count": 2,
+      "entity_count": 464,
+      "mount_count": 445,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 1,
+        "largest_graph": 152,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-15/造物投投乐.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "official-12",
+  "category": "official",
+  "name": "谜镜大逃离",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「谜镜大逃离」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "谜镜大逃离.gil",
+      "size": 1264176,
+      "sha256": "96a68047cd637b953806b1bdc89d13d8e0276af8f30bdc35864f3b62d7642efe",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【关卡】结构生成",
+          "nodes": 136
+        },
+        {
+          "name": "【关卡】基础逻辑",
+          "nodes": 32
+        },
+        {
+          "name": "【基础结构】谜境基础逻辑",
+          "nodes": 84
+        },
+        {
+          "name": "【关卡】谜境内容生成",
+          "nodes": 231
+        },
+        {
+          "name": "【通用】谜境造物基础逻辑",
+          "nodes": 8
+        },
+        {
+          "name": "长柄武器重击攻击_1",
+          "nodes": 12
+        },
+        {
+          "name": "长柄武器连段攻击_3",
+          "nodes": 10
+        },
+        {
+          "name": "长柄武器连段攻击_2",
+          "nodes": 10
+        },
+        {
+          "name": "长柄武器连段攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "【通用职业模板】玩家逻辑",
+          "nodes": 167
+        },
+        {
+          "name": "【通用职业模板】角色逻辑",
+          "nodes": 95
+        },
+        {
+          "name": "准备按钮",
+          "nodes": 2
+        },
+        {
+          "name": "【通用】宝石",
+          "nodes": 25
+        },
+        {
+          "name": "【武器】武器",
+          "nodes": 40
+        },
+        {
+          "name": "【治疗包】治疗包",
+          "nodes": 8
+        },
+        {
+          "name": "使用治疗包",
+          "nodes": 2
+        },
+        {
+          "name": "切换武器",
+          "nodes": 2
+        },
+        {
+          "name": "【多人宝箱】多人宝箱",
+          "nodes": 27
+        },
+        {
+          "name": "【多人宝箱踏板】多人宝箱踏板",
+          "nodes": 12
+        },
+        {
+          "name": "单手剑连段攻击_1",
+          "nodes": 9
+        },
+        {
+          "name": "单手剑连段攻击_2",
+          "nodes": 9
+        },
+        {
+          "name": "单手剑连段攻击_3",
+          "nodes": 10
+        },
+        {
+          "name": "单手剑重击攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "水平冲刺",
+          "nodes": 11
+        },
+        {
+          "name": "双手剑连段攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "双手剑重击攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "双刃连段攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "双刃连段攻击_2",
+          "nodes": 10
+        },
+        {
+          "name": "双刃连段攻击_3",
+          "nodes": 11
+        },
+        {
+          "name": "拳击连段攻击_3",
+          "nodes": 10
+        },
+        {
+          "name": "双刃重击攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "拳击重击攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "拳击连段攻击_1",
+          "nodes": 10
+        },
+        {
+          "name": "拳击连段攻击_2",
+          "nodes": 10
+        },
+        {
+          "name": "法器连段攻击_3",
+          "nodes": 18
+        },
+        {
+          "name": "法器连段攻击_1",
+          "nodes": 18
+        },
+        {
+          "name": "法器重击攻击_1",
+          "nodes": 12
+        },
+        {
+          "name": "法器连段攻击_2",
+          "nodes": 18
+        },
+        {
+          "name": "双手剑连段攻击_2",
+          "nodes": 10
+        },
+        {
+          "name": "双手剑连段攻击_3",
+          "nodes": 10
+        },
+        {
+          "name": "【传送装置】传送装置",
+          "nodes": 25
+        },
+        {
+          "name": "【运动墙壁】运动墙壁",
+          "nodes": 9
+        },
+        {
+          "name": "【运动平台】运动平台",
+          "nodes": 23
+        },
+        {
+          "name": "【传送装置】传送装置过滤器",
+          "nodes": 4
+        },
+        {
+          "name": "【传送装置】传送装置等待过滤器",
+          "nodes": 3
+        },
+        {
+          "name": "玩家转向",
+          "nodes": 2
+        }
+      ],
+      "graph_count": 46,
+      "composite_count": 7,
+      "signal_count": 5,
+      "structure_count": 3,
+      "entity_count": 186,
+      "mount_count": 116,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 5,
+        "largest_graph": 784,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-12/谜镜大逃离.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

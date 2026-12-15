@@ -1,0 +1,123 @@
+{
+  "id": "official-11",
+  "category": "official",
+  "name": "脉搏律动竞速",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「脉搏律动竞速」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "脉搏律动竞速.gil",
+      "size": 1032742,
+      "sha256": "4c79743f0c0d34a7bcf40173e3650fd0876f99ee177abe852ac0b5ad169cf537",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【角色】状态/技能效果",
+          "nodes": 60
+        },
+        {
+          "name": "【保存点】更新复苏位置",
+          "nodes": 39
+        },
+        {
+          "name": "【挑战起点】记圈",
+          "nodes": 78
+        },
+        {
+          "name": "【技能球】添加随机技能",
+          "nodes": 57
+        },
+        {
+          "name": "【关卡实体】游戏初始化",
+          "nodes": 76
+        },
+        {
+          "name": "【能量球】增加冲刺能量",
+          "nodes": 16
+        },
+        {
+          "name": "【战败区域】击倒角色",
+          "nodes": 5
+        },
+        {
+          "name": "【浮动风扇】运动逻辑",
+          "nodes": 8
+        },
+        {
+          "name": "【减速水泡】束缚",
+          "nodes": 13
+        },
+        {
+          "name": "【伤害火环】攻击效果",
+          "nodes": 8
+        },
+        {
+          "name": "【寒冰刀刃】攻击效果",
+          "nodes": 13
+        },
+        {
+          "name": "【追踪子弹】攻击效果",
+          "nodes": 44
+        },
+        {
+          "name": "【伸缩齿轮阻挡】运动逻辑",
+          "nodes": 13
+        },
+        {
+          "name": "【移动齿轮阻挡】运动逻辑",
+          "nodes": 8
+        },
+        {
+          "name": "【连发火炮】攻击效果",
+          "nodes": 9
+        },
+        {
+          "name": "【伤害火环】创建",
+          "nodes": 2
+        },
+        {
+          "name": "【减速水泡】创建",
+          "nodes": 2
+        },
+        {
+          "name": "【通用】击退逻辑",
+          "nodes": 5
+        },
+        {
+          "name": "【通用】旋转逻辑",
+          "nodes": 4
+        },
+        {
+          "name": "【玩家】玩家监听",
+          "nodes": 35
+        },
+        {
+          "name": "【爆发冲刺】技能效果",
+          "nodes": 2
+        }
+      ],
+      "graph_count": 21,
+      "composite_count": 2,
+      "signal_count": 0,
+      "structure_count": 0,
+      "entity_count": 1340,
+      "mount_count": 304,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 0,
+        "largest_graph": 112,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-11/脉搏律动竞速.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

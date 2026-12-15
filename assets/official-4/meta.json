@@ -1,0 +1,123 @@
+{
+  "id": "official-4",
+  "category": "official",
+  "name": "宝库怪盗",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「宝库怪盗」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "宝库怪盗.gil",
+      "size": 990112,
+      "sha256": "f24016144a6e2223e9c861ece36fbb07bbc9b7b29600d3f670de7b25ad1a7372",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【角色】拾取冒险币",
+          "nodes": 55
+        },
+        {
+          "name": "【冒险币收集器】交付冒险币",
+          "nodes": 76
+        },
+        {
+          "name": "【玩家】玩家监听",
+          "nodes": 26
+        },
+        {
+          "name": "【冒险币收集器】准备开始游戏",
+          "nodes": 17
+        },
+        {
+          "name": "【关卡实体】正式开始游戏",
+          "nodes": 68
+        },
+        {
+          "name": "【过滤器】玩家是否准备",
+          "nodes": 5
+        },
+        {
+          "name": "【角色】分配职业",
+          "nodes": 64
+        },
+        {
+          "name": "【角色】玩家被禁锢",
+          "nodes": 82
+        },
+        {
+          "name": "【关卡实体】刷怪点计算",
+          "nodes": 32
+        },
+        {
+          "name": "【关卡实体】随机生成造物",
+          "nodes": 10
+        },
+        {
+          "name": "【过滤器】玩家存活且非自身",
+          "nodes": 10
+        },
+        {
+          "name": "【角色跟随区】治疗",
+          "nodes": 70
+        },
+        {
+          "name": "【基础技能】震慑",
+          "nodes": 7
+        },
+        {
+          "name": "【角色跟随区】传递冒险币",
+          "nodes": 33
+        },
+        {
+          "name": "【出口】玩家通关",
+          "nodes": 35
+        },
+        {
+          "name": "【关卡实体】游戏结算",
+          "nodes": 46
+        },
+        {
+          "name": "【安全区】安全区实现逻辑",
+          "nodes": 17
+        },
+        {
+          "name": "【角色】嘲讽效果",
+          "nodes": 17
+        },
+        {
+          "name": "【职业技能】嘲讽",
+          "nodes": 2
+        },
+        {
+          "name": "【造物通用】首要攻击目标监听",
+          "nodes": 8
+        },
+        {
+          "name": "【过滤器】玩家未逃脱",
+          "nodes": 5
+        }
+      ],
+      "graph_count": 21,
+      "composite_count": 7,
+      "signal_count": 0,
+      "structure_count": 0,
+      "entity_count": 762,
+      "mount_count": 33,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 0,
+        "largest_graph": 160,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-4/宝库怪盗.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

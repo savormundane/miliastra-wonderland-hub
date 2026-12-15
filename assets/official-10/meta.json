@@ -1,0 +1,67 @@
+{
+  "id": "official-10",
+  "category": "official",
+  "name": "猫鼠游戏",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「猫鼠游戏」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "猫鼠游戏.gil",
+      "size": 334995,
+      "sha256": "41a8c0f53a69b91020ee8efd08f6086aecfbf17e7407b7b627e3000b73bb6e7e",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【射箭】发射投射物",
+          "nodes": 15
+        },
+        {
+          "name": "【近战攻击】释放攻击盒",
+          "nodes": 8
+        },
+        {
+          "name": "【冲刺】加速效果",
+          "nodes": 9
+        },
+        {
+          "name": "【关卡实体】流程逻辑",
+          "nodes": 179
+        },
+        {
+          "name": "【角色角色】逻辑",
+          "nodes": 102
+        },
+        {
+          "name": "【干扰果实】发射多颗子弹",
+          "nodes": 19
+        },
+        {
+          "name": "【玩家界面】逻辑",
+          "nodes": 16
+        }
+      ],
+      "graph_count": 7,
+      "composite_count": 0,
+      "signal_count": 1,
+      "structure_count": 0,
+      "entity_count": 368,
+      "mount_count": 13,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 4,
+        "largest_graph": 179,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-10/猫鼠游戏.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

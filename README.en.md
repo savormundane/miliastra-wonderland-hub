@@ -8,6 +8,10 @@ Fill in the details on the [share page](https://savormundane.github.io/miliastra
 
 Shared works are **public**: other developers can download, use and modify them. The author keeps the copyright.
 
+## Official templates
+
+The hub has a separate section with 17 official Genshin Impact level templates, stored in `assets/official-<number>/`. Copyright HoYoverse. Neither the Miliastra Wonderland plugin nor the Asset Hub holds any rights. A maintainer adds them directly instead of through the share process below, and they get the same automatic check from the plugin.
+
 ## How a work gets published
 
 1. **Automatic check.** When a share post is opened or edited, Actions reads the files with the read-only tools of the [Miliastra Wonderland plugin](https://github.com/savormundane/miliastra-wonderland-plugin) and replies with the result: the number of node graphs, signals, structs and script mounts, plus a structure audit. A file the plugin cannot read does not block publishing; its page says it was not checked.
@@ -32,7 +36,7 @@ Every published `.gil` and `.gia` file sits directly under `assets/<number>/` in
 
 ## Maintenance
 
-- `tools/hub.py`: check (`check`), prepare files for publishing (`stage`) and build the site (`build`). The site is built in Chinese at the root and in English under `en/`.
+- `tools/hub.py`: check (`check`), prepare files for publishing (`stage`) and build the site (`build`). The site is built in Chinese at the root and in English under `en/`. To add official templates, run `official`: `python -B tools/hub.py official --plugin <plugin folder> file.gil …` adds one item per file under `assets/official-<number>/`.
 - `tools/test_hub.py`: offline tests. They need the plugin source: `HUB_PLUGIN=<plugin folder> python -B tools/test_hub.py`.
 - The check and prepare jobs can only read. The job that can write only commits files that are already prepared and never runs shared content.
 

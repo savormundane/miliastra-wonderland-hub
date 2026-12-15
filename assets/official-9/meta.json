@@ -1,0 +1,55 @@
+{
+  "id": "official-9",
+  "category": "official",
+  "name": "爆破疾行",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「爆破疾行」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "爆破疾行.gil",
+      "size": 326103,
+      "sha256": "c21fff25dc5e1191d71ab28d35f4d5fa13d5c0f172bc32d92b5fe3ca7043d9c6",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "史莱姆气球",
+          "nodes": 5
+        },
+        {
+          "name": "开始游戏交互",
+          "nodes": 27
+        },
+        {
+          "name": "关卡",
+          "nodes": 116
+        },
+        {
+          "name": "触发存档区域",
+          "nodes": 13
+        }
+      ],
+      "graph_count": 4,
+      "composite_count": 0,
+      "signal_count": 0,
+      "structure_count": 0,
+      "entity_count": 447,
+      "mount_count": 64,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 0,
+        "largest_graph": 116,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-9/爆破疾行.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

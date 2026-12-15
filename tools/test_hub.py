@@ -157,6 +157,36 @@ class HubTests(unittest.TestCase):
         listed = json.loads((self.tmp / 'site/index.json').read_text(encoding='utf-8'))
         self.assertEqual([f['path'] for f in listed[0]['files']], ['assets/7/level.gil'])
 
+    def test_official_templates_get_their_own_group_and_rights_notice(self):
+        root = self.tmp / 'hub'
+        (root / 'assets/1').mkdir(parents=True)
+        (root / 'assets/1/meta.json').write_text(json.dumps({
+            'id': 1, 'name': '碰碰车', 'kind': 'GIL 关卡', 'version': '', 'description': '社区作品', 'usage': '',
+            'author': 'someone', 'login': 'someone', 'issue': 'https://example.invalid/1', 'published': '2026-12-15',
+            'files': [], 'screenshots': [], 'verified': 'checked'}, ensure_ascii=False), encoding='utf-8')
+        template = self.tmp / '城墙保卫战.gil'
+        template.write_bytes(SAMPLE.read_bytes())
+        added = hub.add_official([template], PLUGIN, sys.executable, root)
+        self.assertEqual([m['id'] for m in added], ['official-1'])
+        self.assertEqual(added[0]['files'][0]['path'], 'assets/official-1/城墙保卫战.gil')
+        self.assertEqual(added[0]['files'][0]['audit']['status'], 'passed')
+        self.assertEqual(hub.add_official([template], PLUGIN, sys.executable, root)[0]['id'], 'official-2')
+        self.assertFalse((root / '.work').exists())
+        with patch.object(hub, 'ROOT', root):
+            self.assertEqual(hub.build(self.tmp / 'site'), 3)
+        index = (self.tmp / 'site/index.html').read_text(encoding='utf-8')
+        self.assertLess(index.index('原神官方关卡模板'), index.index('社区作品'))
+        self.assertIn('版权归米哈游', index)
+        self.assertIn('data-k="official"', index)
+        item = (self.tmp / 'site/item/official-1.html').read_text(encoding='utf-8')
+        self.assertIn('版权归米哈游', item)
+        self.assertIn('原神官方', item)
+        self.assertNotIn('原始分享帖', item)
+        self.assertIn('Copyright HoYoverse', (self.tmp / 'site/en/item/official-1.html').read_text(encoding='utf-8'))
+        listed = json.loads((self.tmp / 'site/index.json').read_text(encoding='utf-8'))
+        self.assertEqual([(m['id'], m['category']) for m in listed],
+                         [('official-1', 'official'), ('official-2', 'official'), (1, 'community')])
+
     def test_empty_hub_builds(self):
         with patch.object(hub, 'ROOT', self.tmp):
             self.assertEqual(hub.build(self.tmp / 'site'), 0)

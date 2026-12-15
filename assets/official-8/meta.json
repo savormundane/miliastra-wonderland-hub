@@ -1,0 +1,175 @@
+{
+  "id": "official-8",
+  "category": "official",
+  "name": "灵异猎人",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「灵异猎人」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "灵异猎人.gil",
+      "size": 678479,
+      "sha256": "baf4e29417fa052c623875a15eca871489712dc56badc236940a388400b0690f",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【异灵】概率抓捕",
+          "nodes": 31
+        },
+        {
+          "name": "抓捕技能",
+          "nodes": 22
+        },
+        {
+          "name": "【异灵】生命周期",
+          "nodes": 2
+        },
+        {
+          "name": "收起工具",
+          "nodes": 3
+        },
+        {
+          "name": "【手持工具状态】显示工具",
+          "nodes": 14
+        },
+        {
+          "name": "【缚灵球】初始化和装备逻辑",
+          "nodes": 94
+        },
+        {
+          "name": "【关卡】设置环境时间",
+          "nodes": 3
+        },
+        {
+          "name": "【仓库】仓库交互",
+          "nodes": 37
+        },
+        {
+          "name": "【异灵】异灵行为",
+          "nodes": 110
+        },
+        {
+          "name": "【角色】初始化",
+          "nodes": 7
+        },
+        {
+          "name": "【仓库】仓库金币逻辑",
+          "nodes": 14
+        },
+        {
+          "name": "【玩家】初始化",
+          "nodes": 112
+        },
+        {
+          "name": "【玩家】背包存档同步",
+          "nodes": 47
+        },
+        {
+          "name": "【关卡】异灵创生地点控制",
+          "nodes": 74
+        },
+        {
+          "name": "判断是否为玩家仓库",
+          "nodes": 6
+        },
+        {
+          "name": "生成工具",
+          "nodes": 3
+        },
+        {
+          "name": "【异灵回收商店】商店交互",
+          "nodes": 45
+        },
+        {
+          "name": "【抓捕工具商店】抓捕工具购买",
+          "nodes": 20
+        },
+        {
+          "name": "显示购买工具选项",
+          "nodes": 9
+        },
+        {
+          "name": "显示装备工具选项",
+          "nodes": 14
+        },
+        {
+          "name": "【关卡】创建异灵",
+          "nodes": 13
+        },
+        {
+          "name": "雪球怪技能蓄力投掷",
+          "nodes": 6
+        },
+        {
+          "name": "雪球怪技能蓄力释放特效",
+          "nodes": 6
+        },
+        {
+          "name": "雪球怪技能蓄力成功特效",
+          "nodes": 6
+        },
+        {
+          "name": "雪球怪技能蓄力开始特效",
+          "nodes": 6
+        },
+        {
+          "name": "座钟小艇技能移动速度",
+          "nodes": 6
+        },
+        {
+          "name": "月光兽技能冲刺",
+          "nodes": 11
+        },
+        {
+          "name": "鼠鼠飞碟浮空2",
+          "nodes": 8
+        },
+        {
+          "name": "鼠鼠飞碟浮空1",
+          "nodes": 8
+        },
+        {
+          "name": "花精灵技能",
+          "nodes": 7
+        },
+        {
+          "name": "判断是否为自身",
+          "nodes": 4
+        },
+        {
+          "name": "【玩家】玩法说明",
+          "nodes": 3
+        },
+        {
+          "name": "【玩家】排行榜",
+          "nodes": 6
+        },
+        {
+          "name": "【仓库】仓库刷新",
+          "nodes": 220
+        }
+      ],
+      "graph_count": 34,
+      "composite_count": 29,
+      "signal_count": 0,
+      "structure_count": 8,
+      "entity_count": 167,
+      "mount_count": 85,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 1,
+        "largest_graph": 346,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-8/灵异猎人.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

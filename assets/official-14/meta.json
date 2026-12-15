@@ -1,0 +1,203 @@
+{
+  "id": "official-14",
+  "category": "official",
+  "name": "造物争锋",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「造物争锋」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "造物争锋.gil",
+      "size": 824887,
+      "sha256": "c724ce2814a6e8bbf967051c571f9698cbc0ee9212281fa5ea4fd215f7a7edb6",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "是否角色隐藏",
+          "nodes": 2
+        },
+        {
+          "name": "玩家初始化",
+          "nodes": 33
+        },
+        {
+          "name": "通用",
+          "nodes": 8
+        },
+        {
+          "name": "界面操作",
+          "nodes": 181
+        },
+        {
+          "name": "移动攻击",
+          "nodes": 25
+        },
+        {
+          "name": "打手丘丘人",
+          "nodes": 8
+        },
+        {
+          "name": "强制移动",
+          "nodes": 25
+        },
+        {
+          "name": "角色初始化",
+          "nodes": 27
+        },
+        {
+          "name": "展示状态",
+          "nodes": 5
+        },
+        {
+          "name": "展示",
+          "nodes": 2
+        },
+        {
+          "name": "兵营刷兵注册",
+          "nodes": 46
+        },
+        {
+          "name": "是否选中",
+          "nodes": 9
+        },
+        {
+          "name": "停止",
+          "nodes": 12
+        },
+        {
+          "name": "能量塔",
+          "nodes": 63
+        },
+        {
+          "name": "防御塔",
+          "nodes": 52
+        },
+        {
+          "name": "单位监听",
+          "nodes": 51
+        },
+        {
+          "name": "是否为目标",
+          "nodes": 5
+        },
+        {
+          "name": "火箭丘丘人",
+          "nodes": 14
+        },
+        {
+          "name": "监听信号",
+          "nodes": 96
+        },
+        {
+          "name": "移动",
+          "nodes": 15
+        },
+        {
+          "name": "是否为可操控单位",
+          "nodes": 6
+        },
+        {
+          "name": "注册表刷兵",
+          "nodes": 40
+        },
+        {
+          "name": "是否为本地玩家",
+          "nodes": 4
+        },
+        {
+          "name": "己方或敌方",
+          "nodes": 8
+        },
+        {
+          "name": "友方",
+          "nodes": 10
+        },
+        {
+          "name": "框选",
+          "nodes": 13
+        },
+        {
+          "name": "大型岩史莱姆",
+          "nodes": 17
+        },
+        {
+          "name": "火斧丘丘暴徒",
+          "nodes": 12
+        },
+        {
+          "name": "大型雷史莱姆",
+          "nodes": 12
+        },
+        {
+          "name": "大型水史莱姆",
+          "nodes": 19
+        },
+        {
+          "name": "入战信号",
+          "nodes": 6
+        },
+        {
+          "name": "单位入战",
+          "nodes": 2
+        },
+        {
+          "name": "能量塔特效",
+          "nodes": 3
+        },
+        {
+          "name": "是否激活",
+          "nodes": 5
+        },
+        {
+          "name": "核心",
+          "nodes": 17
+        },
+        {
+          "name": "火史莱姆",
+          "nodes": 9
+        },
+        {
+          "name": "盗宝团·斥候",
+          "nodes": 14
+        },
+        {
+          "name": "火箭丘丘人状态",
+          "nodes": 4
+        },
+        {
+          "name": "大型冰史莱姆",
+          "nodes": 17
+        },
+        {
+          "name": "大型风史莱姆",
+          "nodes": 17
+        },
+        {
+          "name": "敌方",
+          "nodes": 7
+        }
+      ],
+      "graph_count": 41,
+      "composite_count": 12,
+      "signal_count": 4,
+      "structure_count": 5,
+      "entity_count": 136,
+      "mount_count": 74,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 4,
+        "largest_graph": 330,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-14/造物争锋.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

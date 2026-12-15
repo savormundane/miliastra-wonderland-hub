@@ -1,0 +1,91 @@
+{
+  "id": "official-7",
+  "category": "official",
+  "name": "无限蹦蹦派对",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「无限蹦蹦派对」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "无限蹦蹦派对.gil",
+      "size": 184183,
+      "sha256": "2d9050dbbcc6024adc51d45e9f133c432d059fa464902dc72d2aa006f98d8e16",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【造物】受击监听",
+          "nodes": 9
+        },
+        {
+          "name": "【关卡实体】击倒监听",
+          "nodes": 29
+        },
+        {
+          "name": "【关卡实体】造物数量监听",
+          "nodes": 41
+        },
+        {
+          "name": "【关卡实体】结算",
+          "nodes": 17
+        },
+        {
+          "name": "【战败区域】坠落监听",
+          "nodes": 10
+        },
+        {
+          "name": "【玩家】进入强化状态",
+          "nodes": 15
+        },
+        {
+          "name": "【角色】退出强化状态",
+          "nodes": 6
+        },
+        {
+          "name": "【关卡实体】开始游戏",
+          "nodes": 69
+        },
+        {
+          "name": "【通用】玩家是否准备",
+          "nodes": 5
+        },
+        {
+          "name": "【准备机关】选项卡交互",
+          "nodes": 9
+        },
+        {
+          "name": "【关卡实体】扩散反应监听",
+          "nodes": 36
+        },
+        {
+          "name": "【关卡实体】分帧生成造物",
+          "nodes": 14
+        },
+        {
+          "name": "【玩家】界面控件交互",
+          "nodes": 24
+        }
+      ],
+      "graph_count": 13,
+      "composite_count": 6,
+      "signal_count": 0,
+      "structure_count": 2,
+      "entity_count": 61,
+      "mount_count": 40,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 1,
+        "largest_graph": 90,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-7/无限蹦蹦派对.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}
