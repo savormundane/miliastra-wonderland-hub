@@ -106,6 +106,25 @@ class HubTests(unittest.TestCase):
         self.assertTrue(level['readable'], level)
         self.assertEqual(level['audit']['status'], 'passed')
 
+    def test_audit_that_finds_issues_is_still_reported(self):
+        # the plugin's audit exits 2 when it finds issues; the table must show them, not 未运行
+        fake = self.tmp / 'fake-plugin'
+        (fake / 'scripts').mkdir(parents=True)
+        (fake / 'scripts/qianxing.py').write_text(
+            'import json, sys\n'
+            'if sys.argv[2] == "inspect":\n'
+            '    print(json.dumps({"graphs": [{"name": "主逻辑", "stored_nodes": 5}]}))\n'
+            'elif open(sys.argv[3], "rb").read() == b"broken":\n'
+            '    print("Traceback: boom", file=sys.stderr); sys.exit(2)\n'
+            'else:\n'
+            '    print(json.dumps({"status": "failed", "issues": [1, 2, 3], "advisories": []})); sys.exit(2)\n')
+        row = hub.inspect_native(fake, sys.executable, 'level.gil', b'gil', self.tmp)
+        self.assertEqual(row['audit']['status'], 'failed')
+        self.assertEqual(row['audit']['issues'], 3)
+        self.assertIn('| 3 处问题 |', hub.comment({'status': 'ok', 'problems': [], 'files': [row]}))
+        broken = hub.inspect_native(fake, sys.executable, 'level.gil', b'broken', self.tmp)
+        self.assertNotIn('audit', broken)
+
     def test_only_a_bot_comment_counts_as_review(self):
         forged = '<!-- hub-report {"status": "ok", "zip_sha256": "abc"} -->'
         self.assertIsNone(hub.reviewed_digest([{'user': {'login': 'someone'}, 'body': forged}]))

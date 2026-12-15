@@ -144,11 +144,14 @@ def run_plugin(plugin, python, command, path):
     plugin, path = Path(plugin).resolve(), Path(path).resolve()   # the plugin runs in its own folder
     result = subprocess.run([python, '-B', str(plugin / 'scripts/qianxing.py'), 'native', command, str(path)],
                             capture_output=True, text=True, timeout=300, cwd=plugin)
-    if result.returncode == 0:
+    # audit exits 2 when it finds issues but still prints its full report; that is a result, not a crash
+    if result.returncode in (0, 2):
         try:
-            return json.loads(result.stdout), None
+            report = json.loads(result.stdout)
         except json.JSONDecodeError:
-            pass
+            report = None
+        if isinstance(report, dict) and (result.returncode == 0 or report.get('status') == 'failed'):
+            return report, None
     lines = [l.strip() for l in (result.stderr or result.stdout or '').splitlines() if l.strip()]
     return None, (lines[-1] if lines else f'exit {result.returncode}')[:300].replace(str(path.parent), '')
 
