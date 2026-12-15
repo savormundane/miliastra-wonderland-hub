@@ -315,163 +315,369 @@ def reviewed_digest(comments):
 
 
 # ---------- site ----------
+# 页头、页脚和配色跟插件网站一致，看起来是插件网站的「资产中心」一栏。中文在根目录，英文在 en/ 下。
 
 CSS = '''
-:root{color-scheme:light dark;--night:linear-gradient(135deg,#102C5A 0%,#181D46 46%,#381F56 100%);--teal:#2CE0C2;--gold:#FFC341;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#181D46,#eceef8);--mut:light-dark(#4f5478,#aab0cf);--line:light-dark(#e1e4f0,#2b3360);--soft:light-dark(#f4f5fb,#19203f);--acc:light-dark(#00806F,#2CE0C2);--card:light-dark(#fff,#141b3a)}
+:root{color-scheme:light dark;--navy:#181D46;--night:linear-gradient(135deg,#102C5A 0%,#181D46 46%,#381F56 100%);--teal:#2CE0C2;--gold:#FFC341;--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#181D46,#eceef8);--mut:light-dark(#4f5478,#aab0cf);--line:light-dark(#e1e4f0,#2b3360);--soft:light-dark(#f4f5fb,#19203f);--acc:light-dark(#00806F,var(--teal))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc)}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-.nav{background:#181D46;color:#fff}.nav .w{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.nav a{color:#fff;text-decoration:none;font-size:15px}.nav .brand{font-weight:700;margin-right:auto}.nav [aria-current]{border-bottom:2px solid var(--gold)}
-.hero{background:var(--night);color:#fff;padding:40px 0 32px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 10px}.hero p{color:#dfe3f6;max-width:720px;margin:0}
-.btn{display:inline-block;background:var(--gold);color:#181D46;font-weight:700;border-radius:10px;padding:10px 20px;text-decoration:none;margin-top:16px}
-main{padding:28px 0 48px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
-.chips button[aria-pressed=true]{background:#181D46;color:#fff;border-color:#181D46}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);text-decoration:none;color:inherit;display:flex;flex-direction:column}
-.card:hover{border-color:var(--acc)}
-.thumb{aspect-ratio:16/9;background:var(--night);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.card .in{padding:12px 14px}.card b{display:block;font-size:16px}
-.meta{color:var(--mut);font-size:13px}
-.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;border:1px solid currentColor;color:var(--acc);margin-top:6px}
-.empty{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{background:var(--navy);color:#fff;border-bottom:1px solid #2b3360}
+.nav .w{display:flex;flex-wrap:wrap;column-gap:24px;align-items:center;min-height:60px}
+.nav a{text-decoration:none;font-size:15px}.nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;margin-right:auto;padding:12px 0}
+.nav img{width:30px;height:30px}
+.links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.links a{white-space:nowrap;color:#d9dcf0;padding:4px 0;border-bottom:2px solid transparent}
+.links a:hover{color:#fff}.links a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.tools a,.tools button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:32px;padding:0 9px;border-radius:8px;border:1px solid #3a4374;background:none;color:#d9dcf0;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.tools a:hover,.tools button:hover{color:#fff;border-color:var(--teal)}
+.tools .menu{display:none}
+.tools svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun,:root[data-theme=dark] .theme .moon{display:none}:root[data-theme=dark] .theme .sun{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .moon{display:none}:root:not([data-theme=light]) .theme .sun{display:block}}
+.hero{background:var(--night);color:#fff;padding:56px 0 60px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.hero p{color:#d9dcf0;margin:0 0 26px;max-width:36em}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--teal);margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;border:0;font-family:inherit;font-size:17px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--teal)}
+.btn:hover{color:var(--navy);filter:brightness(1.05)}.btn.ghost:hover{color:#fff;background:rgba(44,224,194,.12)}
+main{padding:40px 0 72px}
 .doc{max-width:780px}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:16px 0}
+.page h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;color:var(--mut);margin:0 0 20px}
+h2{font-size:26px;line-height:1.3;margin:44px 0 14px;text-wrap:balance}
+.crumbs{font-size:14px;color:var(--mut);margin-bottom:10px}.crumbs a{color:var(--mut);text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 14px;min-height:36px;cursor:pointer}
+.filters button:hover{border-color:var(--teal)}
+.filters button[aria-pressed=true]{background:light-dark(var(--navy),#2b3360);color:#fff;border-color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);color:inherit}
+.thumb{aspect-ratio:16/9;background:var(--night);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;overflow:hidden;padding:0 12px;text-align:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .in{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}.card b{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.meta{color:var(--mut);font-size:14px;line-height:1.6}
+.tag{align-self:flex-start;display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:999px;background:light-dark(#e3f7f2,#173a3a);color:var(--acc);white-space:nowrap;margin-top:4px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;color:var(--mut)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:20px 0}
 .shots img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:14px}
-.scroll{overflow-x:auto}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.box{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-textarea{min-height:90px}
-button.go{font:inherit;font-weight:700;background:var(--gold);color:#181D46;border:0;border-radius:10px;padding:11px 22px;min-height:44px;margin-top:16px;cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:20px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;background:var(--soft);white-space:nowrap}tr:last-child td{border-bottom:0}
+td:first-child{min-width:8em}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.box{margin:20px 0;padding:16px 20px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.box p{margin:0}.box p+p{margin-top:8px}
+.steps{margin:8px 0 0;padding-left:1.3em}.steps li{margin:4px 0}
+label{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+label small{font-weight:400;color:var(--mut)}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+form .btn{margin-top:22px}
+.note{font-size:15px;color:var(--mut);border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:22px 0}
+footer{background:var(--navy);color:#c4c8e3;font-size:14px;padding:28px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:baseline}
+footer .cols{display:flex;flex-wrap:wrap;gap:10px 28px}footer nav{display:flex;flex-wrap:wrap;gap:4px 8px;color:#7d84b0}footer a{color:#fff}
+@media(max-width:700px){.nav .w{column-gap:8px;padding:0 16px}.nav .brand{font-size:15px;gap:8px}.nav img{width:26px;height:26px}.tools{gap:4px}.tools a,.tools button{min-width:32px;padding:0 6px}.tools{order:1}.js .tools .menu{display:inline-flex}.links{order:2;flex-basis:100%;flex-direction:column;gap:0;padding:0 0 10px;overflow:visible}.js .links{display:none}.js .nav.open .links{display:flex}.links a{font-size:15px;padding:11px 2px;border-bottom:0;border-top:1px solid #2b3360}.links a[aria-current]{color:var(--gold)}.hero{padding:32px 0 40px}.hero .btns{display:grid;grid-template-columns:minmax(0,1fr)}.hero .btn{justify-content:center;text-align:center}main{padding:28px 0 56px}h2{font-size:23px}th,td{padding:10px 12px}.box{padding:14px 16px}form .btn{width:100%;justify-content:center}.files thead{display:none}.files tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px;border-bottom:1px solid var(--line)}.files tr:last-child{border-bottom:0}.files td{border:0;padding:3px 0;min-width:0}.files td:first-child,.files td.na{grid-column:1/-1}.files td[data-label]::before{content:attr(data-label) ' ';color:var(--mut);font-size:14px}}
+@media(max-width:420px){.bx{display:none}}
+@media(max-width:340px){.nav .brand img{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 '''
+
+JS = '''
+// 手机上的菜单按钮：展开或收起导航。没有脚本时导航直接列出来。
+(function () {
+  var b = document.querySelector('.menu'), nav = document.querySelector('header.nav');
+  if (!b || !nav) return;
+  b.addEventListener('click', function () {
+    var open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  });
+})();
+// 深色和浅色切换，和插件网站共用同一个记录。默认跟随系统；没有脚本时按钮不显示。
+(function () {
+  var b = document.querySelector('.theme'), root = document.documentElement;
+  if (!b) return;
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() { return root.dataset.theme || (dark.matches ? 'dark' : 'light'); }
+  function label() { b.setAttribute('aria-pressed', current() === 'dark'); }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+  if (dark.addEventListener) dark.addEventListener('change', label);
+})();
+// 首页按类型筛选。
+(function () {
+  var bs = [].slice.call(document.querySelectorAll('.filters button'));
+  bs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('.card').forEach(function (c) { c.hidden = !!b.dataset.k && c.dataset.kind !== b.dataset.k; });
+    });
+  });
+})();
+// 分享页：把填好的信息带进 GitHub 的分享表单。
+(function () {
+  var f = document.getElementById('share');
+  if (!f) return;
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var p = new URLSearchParams({template: 'share.yml', title: '分享：' + f.elements.name.value.trim()});
+    ['name', 'version', 'description', 'usage', 'author'].forEach(function (k) {
+      var v = f.elements[k].value.trim(); if (v) p.set(k, v);
+    });
+    p.set('kind', f.elements.kind.value);
+    location.href = f.action + '?' + p.toString();
+  });
+})();
+'''
+
+THEME_BOOT = ("<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');"
+              "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>")
+THEME_ICONS = ('<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+               '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
+               '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+PLUGIN_GH = 'https://github.com/savormundane/miliastra-wonderland-plugin'
+
+# 页头的导航和插件网站完全一样，资产中心是其中一栏。插件网站改导航时，这里也要跟着改。
+UI = {
+    'zh': dict(
+        html_lang='zh-CN', dir='', brand='千星奇域开发插件', site='千星奇域资产中心',
+        nav=[('install.html', '安装'), ('tutorials/', '教程'), ('glossary.html', '名词解释'), ('faq.html', '常见问题')],
+        hub='资产中心', nav_label='主导航', crumbs_label='位置', switch='EN', switch_name='English', switch_lang='en',
+        theme='切换深色或浅色模式', menu='菜单',
+        footer='作品由开发者分享，版权归各自作者。下载即表示你会按作者同意的范围使用和修改。插件和资产中心都不是米哈游官方项目。',
+        f_hub=('资产中心', '全部作品', '分享作品', '源码'), f_plugin=('插件', '插件网站', '安装', '教程'),
+        kinds={k: k for k in KINDS}),
+    'en': dict(
+        html_lang='en', dir='en/', brand='Miliastra Wonderland<span class="bx"> Plugin</span>', site='Miliastra Wonderland Asset Hub',
+        nav=[('install.html', 'Install'), ('tutorials/', 'Tutorials'), ('glossary.html', 'Glossary'), ('faq.html', 'FAQ')],
+        hub='Asset Hub', nav_label='Main', crumbs_label='Breadcrumb', switch='中文', switch_name='简体中文', switch_lang='zh-CN',
+        theme='Toggle dark or light mode', menu='Menu',
+        footer='Works are shared by their developers, who keep the copyright. By downloading, you agree to use and modify them '
+               'only as the author allows. Neither the plugin nor the Asset Hub is an official HoYoverse project.',
+        f_hub=('Asset Hub', 'All works', 'Share your work', 'Source'), f_plugin=('Plugin', 'Plugin site', 'Install', 'Tutorials'),
+        kinds=dict(zip(KINDS, ('GIL level', 'GIA node graph or resource')))),
+}
 
 
 def e(text):
     return html.escape(str(text), quote=True)
 
 
-def page(title, body, current, depth=0, description=''):
-    up = '../' * depth
-    links = [('', '资产中心'), ('share.html', '分享作品')]
-    mark = ' aria-current="page"'
-    nav = ''.join(f'<a href="{up}{h or "./"}"{mark if h == current else ""}>{l}</a>' for h, l in links)
+def page(lang, path, title, body, description='', current=True):
+    """path is relative to the language root, e.g. 'share.html' or 'item/7.html'."""
+    u = UI[lang]
+    full = u['dir'] + path
+    up = '../' * full.count('/')
+    home = '../' * path.count('/') or './'
+    plugin = PLUGIN_SITE + u['dir']
+    other = UI['en' if lang == 'zh' else 'zh']
+    switch = up + other['dir'] + (path if path != 'index.html' else '') or './'
+    bare = path if path != 'index.html' else ''
+    nav = ''.join(f'<a href="{plugin}{h}">{l}</a>' for h, l in u['nav'])
+    mark = ' aria-current="page"' if current else ''
+    fh, fp = u['f_hub'], u['f_plugin']
     return f'''<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{u['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{THEME_BOOT}
 <title>{e(title)}</title><meta name="description" content="{e(description or title)}">
+<link rel="canonical" href="{HUB_SITE}{u['dir']}{bare}">
+<link rel="alternate" hreflang="zh-CN" href="{HUB_SITE}{bare}"><link rel="alternate" hreflang="en" href="{HUB_SITE}en/{bare}"><link rel="alternate" hreflang="x-default" href="{HUB_SITE}{bare}">
+<meta name="theme-color" content="#181D46">
+<link rel="icon" href="{PLUGIN_SITE}img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css"></head><body>
-<header class="nav"><div class="w"><a class="brand" href="{up}./">千星奇域资产中心</a>{nav}<a href="{PLUGIN_SITE}">插件首页</a></div></header>
+<header class="nav"><div class="w"><a class="brand" href="{plugin}"><img src="{PLUGIN_SITE}img/icon.svg" alt="" width="30" height="30"><span>{u['brand']}</span></a><nav class="links" id="nav-links" aria-label="{u['nav_label']}">{nav}<a href="{home}"{mark}>{u['hub']}</a><a href="{PLUGIN_GH}">GitHub</a></nav><div class="tools"><a class="lang" href="{switch}" hreflang="{u['switch_lang']}" lang="{u['switch_lang']}" title="{u['switch_name']}" aria-label="{u['switch_name']}">{u['switch']}</a><button class="theme" type="button" hidden aria-label="{u['theme']}" title="{u['theme']}">{THEME_ICONS}</button><button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{u['menu']}" title="{u['menu']}">{MENU_ICON}</button></div></div></header>
 {body}
-<footer><div class="w">作品由开发者分享，版权归各自作者。下载即表示你会按作者同意的范围使用和修改。插件和资产中心都不是米哈游官方项目。</div></footer>
+<footer><div class="w"><span>{u['footer']}</span><div class="cols"><nav aria-label="{fh[0]}"><a href="{home}">{fh[1]}</a> · <a href="{home}share.html">{fh[2]}</a> · <a href="https://github.com/{REPO}">{fh[3]}</a></nav><nav aria-label="{fp[0]}"><a href="{plugin}">{fp[1]}</a> · <a href="{plugin}install.html">{fp[2]}</a> · <a href="{plugin}tutorials/">{fp[3]}</a></nav></div></div></footer>
+<script src="{up}site.js" defer></script>
 </body></html>
 '''
 
 
-def card(meta, depth=0):
+def crumbs(lang, depth, last):
+    u = UI[lang]
+    up = '../' * depth or './'
+    return f'<nav class="crumbs" aria-label="{u["crumbs_label"]}"><a href="{up}">{u["hub"]}</a> / {last}</nav>'
+
+
+T = {
+    'zh': dict(
+        checked='自动检查通过', game_version='千星 {}', published='{} 上架', download='下载（{}）',
+        unreadable='插件暂时读不出，未检查', usage='用法', how='怎么用',
+        how_text='解压后把 GIL 或 GIA 导入千星编辑器。装了<a href="{plugin}">千星奇域开发插件</a>的话，也可以把文件放进工程目录，对 AI 说「参考这个关卡做……」或「检查一下这个节点图」。',
+        check='自动检查', cols=('文件', '节点图', '信号', '结构体', '脚本挂载'),
+        note='「自动检查通过」只说明插件读得出文件、结构正常，没有在千星里试玩过。使用前请在编辑器里确认。',
+        sha='压缩包 SHA-256：', issue='有问题可以到<a href="{}">原始分享帖</a>留言。', shot='{} 截图 {}',
+        all='全部 {}', empty='还没有作品。第一个分享的人会出现在这里。',
+        index_title='千星奇域资产中心', eyebrow='资产中心',
+        index_lead='开发者分享的关卡和节点图。下载后导入千星编辑器，或者交给装了插件的 AI 参考和改造。',
+        index_desc='千星奇域开发者分享的关卡和节点图，可以下载导入编辑器，或交给 AI 参考。', share_btn='分享你的作品',
+        share_h1='分享你的作品', share_title='分享作品',
+        share_lead='分享的作品会公开在资产中心，其他开发者可以下载、使用和修改。分享需要一个 GitHub 账号。',
+        share_desc='把你的千星奇域关卡或节点图分享到资产中心。',
+        share_steps=('在下面填好信息，点「去上传」，会打开 GitHub 的分享表单并自动填好。',
+                     '把 GIL 或 GIA 打成 .zip，拖进表单，提交。',
+                     '提交后会自动检查文件，维护者看过后就会上架。上架前可以随时编辑或关闭。'),
+        steps_title='三步分享：', form_note='',
+        f_name='作品名称', f_kind='类型', f_version='千星版本', f_version_hint='例如 7.2', f_desc='简介',
+        f_desc_hint='这是什么玩法、有什么特别的地方', f_usage='用法', f_usage_hint='例如：把节点图挂到玩家实体上',
+        f_author='署名', f_author_note='不填就用 GitHub 用户名', optional='可选', go='去上传',
+        direct='也可以直接<a href="{}">打开分享表单</a>。不想公开、只想帮插件改进的分享方式还在准备中。'),
+    'en': dict(
+        checked='Passed automatic check', game_version='Wonderland {}', published='Published {}', download='Download ({})',
+        unreadable='The plugin cannot read this file yet, so it was not checked', usage='Usage', how='How to use it',
+        how_text='Unzip it and import the GIL or GIA file into the Miliastra Wonderland editor. If you have the <a href="{plugin}">Miliastra Wonderland plugin</a>, you can also put the file in your project folder and ask the AI to "build something based on this level" or "check this node graph".',
+        check='Automatic check', cols=('File', 'Node graphs', 'Signals', 'Structs', 'Script mounts'),
+        note='"Passed automatic check" only means the plugin can read the file and its structure looks right. Nobody has played it in the game. Check it in the editor before you use it.',
+        sha='Archive SHA-256: ', issue='Questions or problems? Comment on the <a href="{}">original share post</a>.', shot='{} screenshot {}',
+        all='All {}', empty='Nothing here yet. The first person to share will show up here.',
+        index_title='Miliastra Wonderland Asset Hub', eyebrow='Asset Hub',
+        index_lead='Levels and node graphs shared by developers. Download them into the Miliastra Wonderland editor, or give them to an AI with the plugin to learn from and adapt.',
+        index_desc='Levels and node graphs shared by Miliastra Wonderland developers. Import them into the editor or give them to an AI as a reference.',
+        share_btn='Share your work',
+        share_h1='Share your work', share_title='Share your work',
+        share_lead='Shared works are public on the Asset Hub, and other developers can download, use and modify them. You need a GitHub account to share.',
+        share_desc='Share your Miliastra Wonderland level or node graph on the Asset Hub.',
+        share_steps=('Fill in the details below and select "Go to upload". The GitHub share form opens with your details filled in.',
+                     'Zip your GIL or GIA file, drag the .zip into the form and submit it.',
+                     'The files are checked automatically, and a maintainer publishes your work after a look. You can edit or close your post at any time before then.'),
+        steps_title='Three steps:', form_note='The GitHub form is in Chinese. The details you enter here fill it in for you, in any language.',
+        f_name='Title', f_kind='Type', f_version='Miliastra Wonderland version', f_version_hint='For example 7.2', f_desc='Description',
+        f_desc_hint='What kind of gameplay it is and what makes it special', f_usage='Usage', f_usage_hint='For example: attach the node graph to the player entity',
+        f_author='Credit as', f_author_note='leave empty to use your GitHub username', optional='optional', go='Go to upload',
+        direct='You can also <a href="{}">open the share form</a> directly. A private way to share, only to help improve the plugin, is still in the works.'),
+}
+
+
+def card(meta, lang, depth=0):
+    t, u = T[lang], UI[lang]
     up = '../' * depth
-    thumb = (f'<img src="{up}assets/{meta["id"]}/{e(meta["screenshots"][0])}" alt="" loading="lazy">'
-             if meta['screenshots'] else e(meta['kind']))
-    version = f'千星 {e(meta["version"])} · ' if meta['version'] else ''
+    root = '../' * (depth + (lang == 'en'))
+    kind = u['kinds'].get(meta['kind'], meta['kind'])
+    thumb = (f'<img src="{root}assets/{meta["id"]}/{e(meta["screenshots"][0])}" alt="" loading="lazy">'
+             if meta['screenshots'] else e(kind))
+    version = t['game_version'].format(e(meta['version'])) + ' · ' if meta['version'] else ''
     return (f'<a class="card" href="{up}item/{meta["id"]}.html" data-kind="{e(meta["kind"])}">'
             f'<div class="thumb">{thumb}</div><div class="in"><b>{e(meta["name"])}</b>'
-            f'<div class="meta">{e(meta["kind"])} · {version}{e(meta["author"])}</div>'
-            f'<span class="badge">自动检查通过</span></div></a>')
+            f'<span class="meta">{e(kind)} · {version}{e(meta["author"])}</span>'
+            f'<span class="tag">{t["checked"]}</span></div></a>')
 
 
-def item_page(meta):
-    shots = ''.join(f'<img src="../assets/{meta["id"]}/{e(s)}" alt="{e(meta["name"])} 截图 {i}">'
+def item_page(meta, lang='zh'):
+    t, u = T[lang], UI[lang]
+    root = '../' * (1 + (lang == 'en'))
+    kind = u['kinds'].get(meta['kind'], meta['kind'])
+    shots = ''.join(f'<img src="{root}assets/{meta["id"]}/{e(s)}" alt="{e(t["shot"].format(meta["name"], i))}">'
                     for i, s in enumerate(meta['screenshots'], 1))
     rows = []
     for f in meta['files']:
         if f.get('extra'):
             continue
         if not f['readable']:
-            rows.append(f'<tr><td><code>{e(f["name"])}</code></td><td colspan="4">插件暂时读不出，未检查</td></tr>')
+            rows.append(f'<tr><td><code>{e(f["name"])}</code></td><td colspan="4" class="na">{t["unreadable"]}</td></tr>')
             continue
-        rows.append(f'<tr><td><code>{e(f["name"])}</code></td><td>{f["graph_count"]}</td><td>{f["signal_count"]}</td>'
-                    f'<td>{f["structure_count"]}</td><td>{f["mount_count"]}</td></tr>')
-    usage = f'<h2>用法</h2><p>{e(meta["usage"])}</p>' if meta['usage'] else ''
-    version = f' · 千星 {e(meta["version"])}' if meta['version'] else ''
-    body = f'''<section class="hero"><div class="w"><h1>{e(meta["name"])}</h1>
-<p>{e(meta["kind"])}{version} · {e(meta["author"])} · {e(meta["published"])} 上架</p>
-<a class="btn" href="../assets/{meta["id"]}/{e(meta["archive"])}">下载（{mb(meta["archive_size"])}）</a></div></section>
-<main><div class="w doc">
+        counts = (f['graph_count'], f['signal_count'], f['structure_count'], f['mount_count'])
+        rows.append(f'<tr><td><code>{e(f["name"])}</code></td>'
+                    + ''.join(f'<td data-label="{c}">{n}</td>' for c, n in zip(t['cols'][1:], counts)) + '</tr>')
+    usage = f'<h2>{t["usage"]}</h2><p>{e(meta["usage"])}</p>' if meta['usage'] else ''
+    version = ' · ' + t['game_version'].format(e(meta['version'])) if meta['version'] else ''
+    head = ''.join(f'<th>{c}</th>' for c in t['cols'])
+    body = f'''<main class="page"><div class="w doc">
+{crumbs(lang, 1, e(meta["name"]))}
+<h1>{e(meta["name"])}</h1>
+<p class="meta">{e(kind)}{version} · {e(meta["author"])} · {t["published"].format(e(meta["published"]))}</p>
 <p>{e(meta["description"])}</p>
+<div class="btns"><a class="btn" href="{root}assets/{meta["id"]}/{e(meta["archive"])}">{t["download"].format(mb(meta["archive_size"]))}</a></div>
 {f'<div class="shots">{shots}</div>' if shots else ''}
 {usage}
-<h2>怎么用</h2>
-<p>解压后把 GIL 或 GIA 导入千星编辑器。装了<a href="{PLUGIN_SITE}">千星奇域开发插件</a>的话，也可以把文件放进工程目录，对 AI 说「参考这个关卡做……」或「检查一下这个节点图」。</p>
-<h2>自动检查</h2>
-<div class="scroll"><table><thead><tr><th>文件</th><th>节点图</th><th>信号</th><th>结构体</th><th>脚本挂载</th></tr></thead>
+<h2>{t["how"]}</h2>
+<p>{t["how_text"].format(plugin=PLUGIN_SITE + u["dir"])}</p>
+<h2>{t["check"]}</h2>
+<div class="scroll"><table class="files"><thead><tr>{head}</tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<div class="box">「自动检查通过」只说明插件读得出文件、结构正常，没有在千星里试玩过。使用前请在编辑器里确认。<br>
-压缩包 SHA-256：<code>{e(meta["archive_sha256"])}</code><br>
-有问题可以到<a href="{e(meta["issue"])}">原始分享帖</a>留言。</div>
+<div class="box"><p>{t["note"]}</p><p>{t["sha"]}<code>{e(meta["archive_sha256"])}</code></p><p>{t["issue"].format(e(meta["issue"]))}</p></div>
 </div></main>'''
-    return page(f'{meta["name"]} · 千星奇域资产中心', body, None, 1, meta['description'][:120])
+    return page(lang, f'item/{meta["id"]}.html', f'{meta["name"]} · {u["site"]}', body, meta['description'][:120])
 
 
-def index_page(items):
+def index_page(items, lang='zh'):
+    t, u = T[lang], UI[lang]
     kinds = [k for k in KINDS if any(m['kind'] == k for m in items)]
-    chips = ''.join(f'<button type="button" data-k="{e(k)}" aria-pressed="false">{e(k)}</button>' for k in kinds)
-    grid = (f'<div class="cards" id="cards">{"".join(card(m) for m in items)}</div>' if items else
-            '<div class="empty">还没有作品。第一个分享的人会出现在这里。</div>')
-    body = f'''<section class="hero"><div class="w"><h1>千星奇域资产中心</h1>
-<p>开发者分享的关卡和节点图。下载后导入千星编辑器，或者交给装了插件的 AI 参考和改造。</p>
-<a class="btn" href="share.html">分享你的作品</a></div></section>
+    chips = ''.join(f'<button type="button" data-k="{e(k)}" aria-pressed="false">{e(u["kinds"][k])}</button>' for k in kinds)
+    grid = (f'<div class="cards" id="cards">{"".join(card(m, lang) for m in items)}</div>' if items else
+            f'<div class="empty">{t["empty"]}</div>')
+    filters = (f'<div class="filters"><button type="button" data-k="" aria-pressed="true">{t["all"].format(len(items))}</button>{chips}</div>'
+               if items else '')
+    body = f'''<section class="hero"><div class="w"><span class="eyebrow">{t["eyebrow"]}</span><h1>{t["index_title"]}</h1>
+<p>{t["index_lead"]}</p>
+<div class="btns"><a class="btn" href="share.html">{t["share_btn"]}</a></div></div></section>
 <main><div class="w">
-{f'<div class="chips"><button type="button" data-k="" aria-pressed="true">全部 {len(items)}</button>{chips}</div>' if items else ''}
+{filters}
 {grid}
-</div></main>
-<script>{{const bs=[...document.querySelectorAll('.chips button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));for(const c of document.querySelectorAll('.card'))c.hidden=!!b.dataset.k&&c.dataset.kind!==b.dataset.k}}))}}</script>'''
-    return page('千星奇域资产中心', body, '', 0, '千星奇域开发者分享的关卡和节点图，可以下载导入编辑器，或交给 AI 参考。')
+</div></main>'''
+    return page(lang, 'index.html', t['index_title'], body, t['index_desc'])
 
 
-def share_page():
-    options = ''.join(f'<option>{e(k)}</option>' for k in KINDS)
-    body = f'''<section class="hero"><div class="w"><h1>分享你的作品</h1>
-<p>分享的作品会公开在资产中心，其他开发者可以下载、使用和修改。分享需要一个 GitHub 账号。</p></div></section>
-<main><div class="w doc">
-<div class="box"><b>三步：</b>在下面填好信息，点「去上传」会打开 GitHub 的分享表单并自动填好；把 GIL 或 GIA 打成 .zip 拖进去，提交即可。<br>
-提交后会自动检查文件，维护者看过后就会上架。上架前可以随时编辑或关闭。</div>
-<form id="f">
-<label for="name">作品名称</label><input id="name" maxlength="40" required>
-<label for="kind">类型</label><select id="kind">{options}</select>
-<label for="version">千星版本（可选）</label><input id="version" placeholder="例如 7.2">
-<label for="description">简介</label><textarea id="description" required placeholder="这是什么玩法、有什么特别的地方"></textarea>
-<label for="usage">用法（可选）</label><textarea id="usage" placeholder="例如：把节点图挂到玩家实体上"></textarea>
-<label for="author">署名（可选，不填就用 GitHub 用户名）</label><input id="author" maxlength="40">
-<button class="go" type="submit">去上传</button>
+def share_page(lang='zh'):
+    t, u = T[lang], UI[lang]
+    options = ''.join(f'<option value="{e(k)}">{e(u["kinds"][k])}</option>' for k in KINDS)
+    opt = f' <small>（{t["optional"]}）</small>' if lang == 'zh' else f' <small>({t["optional"]})</small>'
+    steps = ''.join(f'<li>{s}</li>' for s in t['share_steps'])
+    note = f'<p>{t["form_note"]}</p>' if t['form_note'] else ''
+    author_note = f' <small>（{t["optional"]}，{t["f_author_note"]}）</small>' if lang == 'zh' else f' <small>({t["optional"]}, {t["f_author_note"]})</small>'
+    body = f'''<main class="page"><div class="w doc">
+{crumbs(lang, 0, t["share_title"])}
+<h1>{t["share_h1"]}</h1>
+<p class="lead">{t["share_lead"]}</p>
+<div class="box"><p><b>{t["steps_title"]}</b></p><ol class="steps">{steps}</ol>{note}</div>
+<form id="share" action="https://github.com/{REPO}/issues/new"><input type="hidden" name="template" value="share.yml">
+<label for="name">{t["f_name"]}</label><input id="name" name="name" maxlength="40" required>
+<label for="kind">{t["f_kind"]}</label><select id="kind" name="kind">{options}</select>
+<label for="version">{t["f_version"]}{opt}</label><input id="version" name="version" placeholder="{e(t["f_version_hint"])}">
+<label for="description">{t["f_desc"]}</label><textarea id="description" name="description" required placeholder="{e(t["f_desc_hint"])}"></textarea>
+<label for="usage">{t["f_usage"]}{opt}</label><textarea id="usage" name="usage" placeholder="{e(t["f_usage_hint"])}"></textarea>
+<label for="author">{t["f_author"]}{author_note}</label><input id="author" name="author" maxlength="40">
+<button class="btn" type="submit">{t["go"]}</button>
 </form>
-<p class="meta">也可以直接<a href="{e(FORM)}">打开分享表单</a>。不想公开、只想帮插件改进的分享方式还在准备中。</p>
-</div></main>
-<script>{{const f=document.getElementById('f');f.addEventListener('submit',ev=>{{ev.preventDefault();const p=new URLSearchParams({{template:'share.yml',title:'分享：'+f.name.value.trim()}});for(const k of ['name','version','description','usage','author']){{const v=f[k].value.trim();if(v)p.set(k,v)}}p.set('kind',f.kind.value);location.href='https://github.com/{REPO}/issues/new?'+p.toString()}})}}</script>'''
-    return page('分享作品 · 千星奇域资产中心', body, 'share.html', 0, '把你的千星奇域关卡或节点图分享到资产中心。')
+<p class="note">{t["direct"].format(e(FORM))}</p>
+</div></main>'''
+    return page(lang, 'share.html', f'{t["share_title"]} · {u["site"]}', body, t['share_desc'])
 
 
 def build(out):
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
-    (out / 'item').mkdir(parents=True)
+    for d in ('item', 'en/item'):
+        (out / d).mkdir(parents=True)
     items = []
     for meta_file in sorted((ROOT / 'assets').glob('*/meta.json')):
         meta = json.loads(meta_file.read_text(encoding='utf-8'))
         items.append(meta)
         shutil.copytree(meta_file.parent, out / 'assets' / str(meta['id']))
-        (out / 'item' / f'{meta["id"]}.html').write_text(item_page(meta), encoding='utf-8')
+        for lang in UI:
+            (out / UI[lang]['dir'] / 'item' / f'{meta["id"]}.html').write_text(item_page(meta, lang), encoding='utf-8')
     items.sort(key=lambda m: (m['published'], m['id']), reverse=True)
-    (out / 'index.html').write_text(index_page(items), encoding='utf-8')
-    (out / 'share.html').write_text(share_page(), encoding='utf-8')
+    for lang in UI:
+        (out / UI[lang]['dir'] / 'index.html').write_text(index_page(items, lang), encoding='utf-8')
+        (out / UI[lang]['dir'] / 'share.html').write_text(share_page(lang), encoding='utf-8')
     (out / 'style.css').write_text(CSS.strip() + '\n', encoding='utf-8')
+    (out / 'site.js').write_text(JS.strip() + '\n', encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     (out / 'index.json').write_text(json.dumps(
         [{k: m[k] for k in ('id', 'name', 'kind', 'version', 'author', 'published', 'archive_sha256')} for m in items],

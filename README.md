@@ -1,6 +1,6 @@
 # 千星奇域资产中心
 
-开发者分享的千星奇域关卡（GIL）和节点图（GIA）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/)
+开发者分享的千星奇域关卡（GIL）和节点图（GIA）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/) · [English](README.en.md)
 
 ## 分享作品
 
@@ -28,7 +28,7 @@
 
 ## 维护
 
-- `tools/hub.py`：检查（`check`）、准备上架文件（`stage`）、生成网站（`build`）。
+- `tools/hub.py`：检查（`check`）、准备上架文件（`stage`）、生成网站（`build`），中文在根目录，英文在 `en/` 下。
 - `tools/test_hub.py`：离线测试，需要插件源码目录：`HUB_PLUGIN=插件目录 python -B tools/test_hub.py`。
 - 检查和准备上架的任务只有读权限；有写权限的任务只提交已经准备好的文件，不运行分享的内容。
 

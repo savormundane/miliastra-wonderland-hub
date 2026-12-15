@@ -109,15 +109,18 @@ class HubTests(unittest.TestCase):
         (item / 'meta.json').write_text(json.dumps(hostile, ensure_ascii=False), encoding='utf-8')
         with patch.object(hub, 'ROOT', self.tmp / 'b'):
             self.assertEqual(hub.build(self.tmp / 'site'), 1)
-        page = (self.tmp / 'site/item/7.html').read_text(encoding='utf-8')
-        self.assertNotIn('<script>alert', page)
-        self.assertIn('&lt;script&gt;', (self.tmp / 'site/index.html').read_text(encoding='utf-8'))
+        for lang in ('', 'en/'):
+            page = (self.tmp / f'site/{lang}item/7.html').read_text(encoding='utf-8')
+            self.assertNotIn('<script>alert', page)
+            self.assertIn('&lt;script&gt;', (self.tmp / f'site/{lang}index.html').read_text(encoding='utf-8'))
+        self.assertIn('href="../../assets/7/7.zip"', (self.tmp / 'site/en/item/7.html').read_text(encoding='utf-8'))
         self.assertTrue((self.tmp / 'site/assets/7/7.zip').is_file())
 
     def test_empty_hub_builds(self):
         with patch.object(hub, 'ROOT', self.tmp):
             self.assertEqual(hub.build(self.tmp / 'site'), 0)
         self.assertIn('还没有作品', (self.tmp / 'site/index.html').read_text(encoding='utf-8'))
+        self.assertIn('Nothing here yet', (self.tmp / 'site/en/index.html').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':
