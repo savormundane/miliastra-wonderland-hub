@@ -1,0 +1,131 @@
+{
+  "id": "official-2",
+  "category": "official",
+  "name": "城墙保卫战",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「城墙保卫战」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "城墙保卫战.gil",
+      "size": 819832,
+      "sha256": "5397efcc507c9790f06e64e04758e0cbcc9317e641e23a9609ba55cb74a25dc0",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "[关卡实体] 结算",
+          "nodes": 25
+        },
+        {
+          "name": "[关卡实体] 敌人刷新3",
+          "nodes": 26
+        },
+        {
+          "name": "[石质天花板] 地块选项卡",
+          "nodes": 95
+        },
+        {
+          "name": "[石质天花板] 地块表现",
+          "nodes": 4
+        },
+        {
+          "name": "[采集建筑] 采集",
+          "nodes": 80
+        },
+        {
+          "name": "[玩家] 玩家提示集合",
+          "nodes": 16
+        },
+        {
+          "name": "[关卡实体] 敌人刷新1",
+          "nodes": 33
+        },
+        {
+          "name": "[商店] 开启商店",
+          "nodes": 3
+        },
+        {
+          "name": "Lv1增加激活上限",
+          "nodes": 20
+        },
+        {
+          "name": "Lv1增加负载上限",
+          "nodes": 20
+        },
+        {
+          "name": "[募兵建筑] 远程兵",
+          "nodes": 73
+        },
+        {
+          "name": "[关卡实体] 部队战败",
+          "nodes": 14
+        },
+        {
+          "name": "[特殊建筑] 采集增幅",
+          "nodes": 36
+        },
+        {
+          "name": "[造物] 部队设置",
+          "nodes": 13
+        },
+        {
+          "name": "[玩家] 地块建筑交互",
+          "nodes": 55
+        },
+        {
+          "name": "[募兵建筑] 近战兵",
+          "nodes": 73
+        },
+        {
+          "name": "Lv2增加负载上限",
+          "nodes": 20
+        },
+        {
+          "name": "Lv3增加负载上限",
+          "nodes": 20
+        },
+        {
+          "name": "Lv2增加激活上限",
+          "nodes": 20
+        },
+        {
+          "name": "Lv3增加激活上限",
+          "nodes": 20
+        },
+        {
+          "name": "[关卡实体] 敌人刷新2",
+          "nodes": 24
+        },
+        {
+          "name": "[关卡实体] 商店刷新",
+          "nodes": 79
+        },
+        {
+          "name": "[玩家] 玩法介绍弹窗",
+          "nodes": 4
+        }
+      ],
+      "graph_count": 23,
+      "composite_count": 8,
+      "signal_count": 2,
+      "structure_count": 0,
+      "entity_count": 206,
+      "mount_count": 124,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 3,
+        "largest_graph": 1282,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-2/城墙保卫战.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

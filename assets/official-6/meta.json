@@ -1,0 +1,123 @@
+{
+  "id": "official-6",
+  "category": "official",
+  "name": "手鞠在哪里",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「手鞠在哪里」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "手鞠在哪里.gil",
+      "size": 1118758,
+      "sha256": "5716006615a7237172d827be6ee288f7c38a166fc3d83cb895baa7c00c28d659",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "[木门] 空气墙延时",
+          "nodes": 2
+        },
+        {
+          "name": "[通用] 手鞠拾取筛选",
+          "nodes": 16
+        },
+        {
+          "name": "[关卡实体] 阶段计时",
+          "nodes": 59
+        },
+        {
+          "name": "[放置手鞠] 创建手鞠通知",
+          "nodes": 2
+        },
+        {
+          "name": "[手鞠] 手鞠拾取",
+          "nodes": 29
+        },
+        {
+          "name": "[角色] 创建手鞠",
+          "nodes": 26
+        },
+        {
+          "name": "[通用] 手鞠铭牌筛选",
+          "nodes": 10
+        },
+        {
+          "name": "[角色] 创建常驻痕迹",
+          "nodes": 51
+        },
+        {
+          "name": "[手鞠] 手鞠回收",
+          "nodes": 15
+        },
+        {
+          "name": "[通用] 手鞠回收筛选",
+          "nodes": 9
+        },
+        {
+          "name": "[角色] 找阶段逻辑",
+          "nodes": 19
+        },
+        {
+          "name": "[玩家] 玩家界面控件处理",
+          "nodes": 21
+        },
+        {
+          "name": "[关卡实体] 结算",
+          "nodes": 87
+        },
+        {
+          "name": "[角色] 创建限时痕迹",
+          "nodes": 20
+        },
+        {
+          "name": "[关卡实体] 结算信号监听",
+          "nodes": 16
+        },
+        {
+          "name": "[通用] 角色隐藏筛选",
+          "nodes": 15
+        },
+        {
+          "name": "[通用] 手鞠隐藏筛选",
+          "nodes": 25
+        },
+        {
+          "name": "[角色] 常驻痕迹生成",
+          "nodes": 33
+        },
+        {
+          "name": "[通用] 痕迹隐藏筛选",
+          "nodes": 22
+        },
+        {
+          "name": "[玩家] 弹窗处理",
+          "nodes": 44
+        },
+        {
+          "name": "[角色] 初始设置",
+          "nodes": 6
+        }
+      ],
+      "graph_count": 21,
+      "composite_count": 1,
+      "signal_count": 7,
+      "structure_count": 0,
+      "entity_count": 2118,
+      "mount_count": 39,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 2,
+        "largest_graph": 87,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-6/手鞠在哪里.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

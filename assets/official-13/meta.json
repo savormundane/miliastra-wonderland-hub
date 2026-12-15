@@ -1,0 +1,135 @@
+{
+  "id": "official-13",
+  "category": "official",
+  "name": "超级砰砰乱斗",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「超级砰砰乱斗」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "超级砰砰乱斗.gil",
+      "size": 255034,
+      "sha256": "4a2c6f33ed2cbc6d99779c5eff684fb6799264615ad150e62f61c4dc790c945f",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【回复鸡腿】回复击飞率",
+          "nodes": 18
+        },
+        {
+          "name": "【道具球】拾取技能",
+          "nodes": 39
+        },
+        {
+          "name": "【榴弹炮】发射投射物",
+          "nodes": 12
+        },
+        {
+          "name": "【蹦蹦炸弹】通知服务器发射投射物",
+          "nodes": 6
+        },
+        {
+          "name": "【龙卷风】发射投射物",
+          "nodes": 13
+        },
+        {
+          "name": "【连发冰弹】发射投射物",
+          "nodes": 18
+        },
+        {
+          "name": "【切割激光】发射投射物",
+          "nodes": 17
+        },
+        {
+          "name": "【寒冰刀刃】发射投射物",
+          "nodes": 12
+        },
+        {
+          "name": "【普通攻击】释放攻击盒",
+          "nodes": 8
+        },
+        {
+          "name": "【连发火炮】发射投射物",
+          "nodes": 12
+        },
+        {
+          "name": "【冲刺技能】定向位移",
+          "nodes": 18
+        },
+        {
+          "name": "【旋转大剑】转圈技能",
+          "nodes": 9
+        },
+        {
+          "name": "【旋转大剑】前挑技能",
+          "nodes": 8
+        },
+        {
+          "name": "【战败区域】重置状态",
+          "nodes": 42
+        },
+        {
+          "name": "【喷火十字】伤害与销毁",
+          "nodes": 15
+        },
+        {
+          "name": "【喷火十字】通知服务器",
+          "nodes": 2
+        },
+        {
+          "name": "【角色实体】角色逻辑",
+          "nodes": 108
+        },
+        {
+          "name": "【旋转火环】通知角色节点图",
+          "nodes": 2
+        },
+        {
+          "name": "【旋转火环】伤害与销毁",
+          "nodes": 15
+        },
+        {
+          "name": "【玩家实体】玩家逻辑",
+          "nodes": 39
+        },
+        {
+          "name": "【关卡实体】流程逻辑",
+          "nodes": 74
+        },
+        {
+          "name": "【蹦蹦炸弹】伤害与销毁",
+          "nodes": 26
+        },
+        {
+          "name": "【开始房间】限制移动",
+          "nodes": 5
+        },
+        {
+          "name": "【技能】轨道通知服务器",
+          "nodes": 2
+        }
+      ],
+      "graph_count": 24,
+      "composite_count": 0,
+      "signal_count": 1,
+      "structure_count": 0,
+      "entity_count": 62,
+      "mount_count": 49,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 3,
+        "largest_graph": 108,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-13/超级砰砰乱斗.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

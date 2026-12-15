@@ -1,0 +1,195 @@
+{
+  "id": "official-5",
+  "category": "official",
+  "name": "宝石争夺战",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「宝石争夺战」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "宝石争夺战.gil",
+      "size": 1127824,
+      "sha256": "08c8b525066806a158128f590aaabe3c94b05eb5a16ef1f7de311db383e26929",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "角色节点图2",
+          "nodes": 48
+        },
+        {
+          "name": "退出瞄准状态",
+          "nodes": 2
+        },
+        {
+          "name": "开始隐藏",
+          "nodes": 7
+        },
+        {
+          "name": "结束隐藏",
+          "nodes": 7
+        },
+        {
+          "name": "散射普通攻击",
+          "nodes": 28
+        },
+        {
+          "name": "蓄力成功",
+          "nodes": 5
+        },
+        {
+          "name": "双手剑连击06",
+          "nodes": 14
+        },
+        {
+          "name": "双手剑连击05",
+          "nodes": 14
+        },
+        {
+          "name": "双手剑连击04",
+          "nodes": 14
+        },
+        {
+          "name": "单手剑下坠期间伤害",
+          "nodes": 2
+        },
+        {
+          "name": "单手剑坠地冲击",
+          "nodes": 5
+        },
+        {
+          "name": "双刃连击03",
+          "nodes": 8
+        },
+        {
+          "name": "双刃连击02",
+          "nodes": 7
+        },
+        {
+          "name": "双刃连击01",
+          "nodes": 7
+        },
+        {
+          "name": "飞跃",
+          "nodes": 5
+        },
+        {
+          "name": "辉光普通攻击",
+          "nodes": 17
+        },
+        {
+          "name": "宝石生成器",
+          "nodes": 23
+        },
+        {
+          "name": "宝石",
+          "nodes": 53
+        },
+        {
+          "name": "治疗泉",
+          "nodes": 30
+        },
+        {
+          "name": "游侠普通攻击",
+          "nodes": 15
+        },
+        {
+          "name": "治疗元素爆发",
+          "nodes": 5
+        },
+        {
+          "name": "关卡节点图",
+          "nodes": 54
+        },
+        {
+          "name": "通用武器",
+          "nodes": 8
+        },
+        {
+          "name": "镜头朝向",
+          "nodes": 2
+        },
+        {
+          "name": "投掷普通攻击",
+          "nodes": 16
+        },
+        {
+          "name": "投手元素爆发",
+          "nodes": 28
+        },
+        {
+          "name": "玩家界面",
+          "nodes": 40
+        },
+        {
+          "name": "辉光重击",
+          "nodes": 18
+        },
+        {
+          "name": "散射元素爆发",
+          "nodes": 15
+        },
+        {
+          "name": "角色节点图1",
+          "nodes": 100
+        },
+        {
+          "name": "双手剑元素爆发",
+          "nodes": 8
+        },
+        {
+          "name": "跳斩狂徒",
+          "nodes": 2
+        },
+        {
+          "name": "破刃剑豪",
+          "nodes": 2
+        },
+        {
+          "name": "散弹高手",
+          "nodes": 3
+        },
+        {
+          "name": "辉光贤者",
+          "nodes": 2
+        },
+        {
+          "name": "猎空游侠",
+          "nodes": 2
+        },
+        {
+          "name": "弹丸高手",
+          "nodes": 2
+        },
+        {
+          "name": "火元素炸药桶",
+          "nodes": 26
+        },
+        {
+          "name": "弹弹菇",
+          "nodes": 19
+        }
+      ],
+      "graph_count": 39,
+      "composite_count": 0,
+      "signal_count": 3,
+      "structure_count": 0,
+      "entity_count": 578,
+      "mount_count": 39,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 5,
+        "largest_graph": 100,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-5/宝石争夺战.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

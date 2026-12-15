@@ -1,0 +1,239 @@
+{
+  "id": "official-16",
+  "category": "official",
+  "name": "闹鬼城堡大逃亡",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「闹鬼城堡大逃亡」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "闹鬼城堡大逃亡.gil",
+      "size": 969003,
+      "sha256": "881fdb430a62fac634bf64b8c9a3c98f8c75fb113dbd4c15fc0d77ede665cd26",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "丢弃",
+          "nodes": 2
+        },
+        {
+          "name": "角色",
+          "nodes": 131
+        },
+        {
+          "name": "角色转向",
+          "nodes": 2
+        },
+        {
+          "name": "打开弹窗",
+          "nodes": 2
+        },
+        {
+          "name": "玩家",
+          "nodes": 15
+        },
+        {
+          "name": "单手剑连击",
+          "nodes": 47
+        },
+        {
+          "name": "通用武器",
+          "nodes": 66
+        },
+        {
+          "name": "小蜡烛",
+          "nodes": 11
+        },
+        {
+          "name": "突刺怪",
+          "nodes": 44
+        },
+        {
+          "name": "大烛台",
+          "nodes": 33
+        },
+        {
+          "name": "金矿",
+          "nodes": 20
+        },
+        {
+          "name": "铁笼",
+          "nodes": 7
+        },
+        {
+          "name": "普通宝箱怪",
+          "nodes": 67
+        },
+        {
+          "name": "铁笼拉杆开关",
+          "nodes": 17
+        },
+        {
+          "name": "石质拉杆机关",
+          "nodes": 18
+        },
+        {
+          "name": "通用按钮",
+          "nodes": 13
+        },
+        {
+          "name": "能量水晶",
+          "nodes": 19
+        },
+        {
+          "name": "武器宝箱",
+          "nodes": 22
+        },
+        {
+          "name": "篝火",
+          "nodes": 15
+        },
+        {
+          "name": "冒险币宝箱",
+          "nodes": 19
+        },
+        {
+          "name": "齿轮大门",
+          "nodes": 26
+        },
+        {
+          "name": "圆形机关",
+          "nodes": 38
+        },
+        {
+          "name": "蒲团",
+          "nodes": 2
+        },
+        {
+          "name": "猫猫岩石雕像",
+          "nodes": 5
+        },
+        {
+          "name": "木门按钮",
+          "nodes": 13
+        },
+        {
+          "name": "卷轴生成器",
+          "nodes": 3
+        },
+        {
+          "name": "双手剑连击",
+          "nodes": 33
+        },
+        {
+          "name": "供能机关",
+          "nodes": 45
+        },
+        {
+          "name": "最后大门",
+          "nodes": 19
+        },
+        {
+          "name": "荆棘丛",
+          "nodes": 34
+        },
+        {
+          "name": "附身宝箱怪",
+          "nodes": 65
+        },
+        {
+          "name": "储藏室按钮",
+          "nodes": 20
+        },
+        {
+          "name": "查询拥有者",
+          "nodes": 5
+        },
+        {
+          "name": "查询相同阵营",
+          "nodes": 7
+        },
+        {
+          "name": "查询敌对阵营",
+          "nodes": 6
+        },
+        {
+          "name": "查询友善阵营",
+          "nodes": 7
+        },
+        {
+          "name": "石碑",
+          "nodes": 51
+        },
+        {
+          "name": "投射岩石",
+          "nodes": 6
+        },
+        {
+          "name": "变身怪",
+          "nodes": 75
+        },
+        {
+          "name": "投射爆弹",
+          "nodes": 15
+        },
+        {
+          "name": "爆弹",
+          "nodes": 18
+        },
+        {
+          "name": "钉子板",
+          "nodes": 5
+        },
+        {
+          "name": "壁炉",
+          "nodes": 7
+        },
+        {
+          "name": "附身怪",
+          "nodes": 68
+        },
+        {
+          "name": "供能机关显示",
+          "nodes": 22
+        },
+        {
+          "name": "终点结算",
+          "nodes": 10
+        },
+        {
+          "name": "书房地毯",
+          "nodes": 48
+        },
+        {
+          "name": "喷火机关",
+          "nodes": 55
+        },
+        {
+          "name": "投射冰冻物",
+          "nodes": 6
+        },
+        {
+          "name": "岩石",
+          "nodes": 3
+        }
+      ],
+      "graph_count": 52,
+      "composite_count": 0,
+      "signal_count": 16,
+      "structure_count": 1,
+      "entity_count": 666,
+      "mount_count": 197,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 15,
+        "largest_graph": 131,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-16/闹鬼城堡大逃亡.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

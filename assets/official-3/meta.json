@@ -1,0 +1,171 @@
+{
+  "id": "official-3",
+  "category": "official",
+  "name": "夜行者与提灯",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「夜行者与提灯」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-15",
+  "files": [
+    {
+      "name": "夜行者与提灯.gil",
+      "size": 463871,
+      "sha256": "e072c9e2c7b2bdbdaf5b945c7963fea195d8cc8b03c71b35a0681566ddf13e33",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【关卡实体】随机主路计算",
+          "nodes": 262
+        },
+        {
+          "name": "【关卡实体】主路实体创建",
+          "nodes": 105
+        },
+        {
+          "name": "【终点位置】终点检测",
+          "nodes": 17
+        },
+        {
+          "name": "【角色】更新玩家位置",
+          "nodes": 8
+        },
+        {
+          "name": "【基础技能】推击",
+          "nodes": 5
+        },
+        {
+          "name": "【关卡实体】随机岔路计算",
+          "nodes": 221
+        },
+        {
+          "name": "【关卡实体】岔路实体创建",
+          "nodes": 78
+        },
+        {
+          "name": "【玩家】属性分配",
+          "nodes": 48
+        },
+        {
+          "name": "【通用】隐藏平台",
+          "nodes": 30
+        },
+        {
+          "name": "【坠落检测区域】坠落检测",
+          "nodes": 16
+        },
+        {
+          "name": "【通用】平台序号清零",
+          "nodes": 3
+        },
+        {
+          "name": "【基础技能】设置复苏点",
+          "nodes": 2
+        },
+        {
+          "name": "【角色】设置复苏点技能",
+          "nodes": 60
+        },
+        {
+          "name": "【玩家】复苏倒计时",
+          "nodes": 41
+        },
+        {
+          "name": "【关卡实体】刷新道具",
+          "nodes": 56
+        },
+        {
+          "name": "【角色】拾取道具",
+          "nodes": 20
+        },
+        {
+          "name": "【关卡实体】探路循环",
+          "nodes": 90
+        },
+        {
+          "name": "【道具技能】兴奋",
+          "nodes": 4
+        },
+        {
+          "name": "【道具技能】击退弹",
+          "nodes": 7
+        },
+        {
+          "name": "【道具技能】复苏加时",
+          "nodes": 2
+        },
+        {
+          "name": "【技能】复苏加时状态",
+          "nodes": 8
+        },
+        {
+          "name": "【角色】复苏加时技能",
+          "nodes": 21
+        },
+        {
+          "name": "【角色】击退弹技能",
+          "nodes": 6
+        },
+        {
+          "name": "【道具技能】追踪弹",
+          "nodes": 36
+        },
+        {
+          "name": "【角色】追踪弹技能",
+          "nodes": 6
+        },
+        {
+          "name": "【道具技能】拆除复苏点",
+          "nodes": 2
+        },
+        {
+          "name": "【角色】拆除复苏点技能",
+          "nodes": 34
+        },
+        {
+          "name": "【通用】转向目标",
+          "nodes": 2
+        },
+        {
+          "name": "【角色】兴奋技能",
+          "nodes": 5
+        },
+        {
+          "name": "【玩家】结算",
+          "nodes": 34
+        },
+        {
+          "name": "【玩家】玩家监听",
+          "nodes": 17
+        },
+        {
+          "name": "【过滤器】路径可见性",
+          "nodes": 14
+        },
+        {
+          "name": "【过滤器】不同阵营过滤",
+          "nodes": 6
+        }
+      ],
+      "graph_count": 33,
+      "composite_count": 8,
+      "signal_count": 0,
+      "structure_count": 0,
+      "entity_count": 36,
+      "mount_count": 74,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 0,
+        "largest_graph": 290,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-3/夜行者与提灯.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

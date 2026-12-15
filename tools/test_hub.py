@@ -106,6 +106,25 @@ class HubTests(unittest.TestCase):
         self.assertTrue(level['readable'], level)
         self.assertEqual(level['audit']['status'], 'passed')
 
+    def test_audit_that_finds_issues_is_still_reported(self):
+        # the plugin's audit exits 2 when it finds issues; the table must show them, not 未运行
+        fake = self.tmp / 'fake-plugin'
+        (fake / 'scripts').mkdir(parents=True)
+        (fake / 'scripts/qianxing.py').write_text(
+            'import json, sys\n'
+            'if sys.argv[2] == "inspect":\n'
+            '    print(json.dumps({"graphs": [{"name": "主逻辑", "stored_nodes": 5}]}))\n'
+            'elif open(sys.argv[3], "rb").read() == b"broken":\n'
+            '    print("Traceback: boom", file=sys.stderr); sys.exit(2)\n'
+            'else:\n'
+            '    print(json.dumps({"status": "failed", "issues": [1, 2, 3], "advisories": []})); sys.exit(2)\n')
+        row = hub.inspect_native(fake, sys.executable, 'level.gil', b'gil', self.tmp)
+        self.assertEqual(row['audit']['status'], 'failed')
+        self.assertEqual(row['audit']['issues'], 3)
+        self.assertIn('| 3 处问题 |', hub.comment({'status': 'ok', 'problems': [], 'files': [row]}))
+        broken = hub.inspect_native(fake, sys.executable, 'level.gil', b'broken', self.tmp)
+        self.assertNotIn('audit', broken)
+
     def test_only_a_bot_comment_counts_as_review(self):
         forged = '<!-- hub-report {"status": "ok", "zip_sha256": "abc"} -->'
         self.assertIsNone(hub.reviewed_digest([{'user': {'login': 'someone'}, 'body': forged}]))
@@ -137,6 +156,36 @@ class HubTests(unittest.TestCase):
         self.assertTrue((self.tmp / 'site/assets/7/level.gil').is_file())
         listed = json.loads((self.tmp / 'site/index.json').read_text(encoding='utf-8'))
         self.assertEqual([f['path'] for f in listed[0]['files']], ['assets/7/level.gil'])
+
+    def test_official_templates_get_their_own_group_and_rights_notice(self):
+        root = self.tmp / 'hub'
+        (root / 'assets/1').mkdir(parents=True)
+        (root / 'assets/1/meta.json').write_text(json.dumps({
+            'id': 1, 'name': '碰碰车', 'kind': 'GIL 关卡', 'version': '', 'description': '社区作品', 'usage': '',
+            'author': 'someone', 'login': 'someone', 'issue': 'https://example.invalid/1', 'published': '2026-12-15',
+            'files': [], 'screenshots': [], 'verified': 'checked'}, ensure_ascii=False), encoding='utf-8')
+        template = self.tmp / '城墙保卫战.gil'
+        template.write_bytes(SAMPLE.read_bytes())
+        added = hub.add_official([template], PLUGIN, sys.executable, root)
+        self.assertEqual([m['id'] for m in added], ['official-1'])
+        self.assertEqual(added[0]['files'][0]['path'], 'assets/official-1/城墙保卫战.gil')
+        self.assertEqual(added[0]['files'][0]['audit']['status'], 'passed')
+        self.assertEqual(hub.add_official([template], PLUGIN, sys.executable, root)[0]['id'], 'official-2')
+        self.assertFalse((root / '.work').exists())
+        with patch.object(hub, 'ROOT', root):
+            self.assertEqual(hub.build(self.tmp / 'site'), 3)
+        index = (self.tmp / 'site/index.html').read_text(encoding='utf-8')
+        self.assertLess(index.index('原神官方关卡模板'), index.index('社区作品'))
+        self.assertIn('版权归米哈游', index)
+        self.assertIn('data-k="official"', index)
+        item = (self.tmp / 'site/item/official-1.html').read_text(encoding='utf-8')
+        self.assertIn('版权归米哈游', item)
+        self.assertIn('原神官方', item)
+        self.assertNotIn('原始分享帖', item)
+        self.assertIn('Copyright HoYoverse', (self.tmp / 'site/en/item/official-1.html').read_text(encoding='utf-8'))
+        listed = json.loads((self.tmp / 'site/index.json').read_text(encoding='utf-8'))
+        self.assertEqual([(m['id'], m['category']) for m in listed],
+                         [('official-1', 'official'), ('official-2', 'official'), (1, 'community')])
 
     def test_empty_hub_builds(self):
         with patch.object(hub, 'ROOT', self.tmp):

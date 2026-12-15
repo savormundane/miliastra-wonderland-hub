@@ -1,12 +1,16 @@
 # 千星奇域资产中心
 
-开发者分享的千星奇域关卡（GIL）和节点图（GIA）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/) · [English](README.en.md)
+开发者分享的千星奇域关卡、资产和节点图（GIL、GIA文件）。浏览和下载：[资产中心](https://savormundane.github.io/miliastra-wonderland-hub/) · [English](README.en.md)
 
 ## 分享作品
 
 在[分享页](https://savormundane.github.io/miliastra-wonderland-hub/share.html)填好信息，或直接[打开分享表单](https://github.com/savormundane/miliastra-wonderland-hub/issues/new?template=share.yml)，把 GIL 或 GIA 打成 `.zip` 拖进去提交。GitHub 的 Issue 不收 `.gil`、`.gia` 附件，所以上传时要先打包；上架后资产中心直接放出 `.gil`、`.gia`，不用再解压。需要一个 GitHub 账号。
 
 分享的作品是**公开**的，其他开发者可以下载、使用和修改。版权归作者。
+
+## 官方模板
+
+资产中心单独一栏收录 17 个原神官方关卡模板，文件在 `assets/official-编号/`。版权归米哈游，千星奇域开发插件和资产中心不拥有版权。官方模板由维护者直接加入，不走下面的分享流程，同样经过插件的自动检查。
 
 ## 上架流程
 
@@ -32,7 +36,7 @@
 
 ## 维护
 
-- `tools/hub.py`：检查（`check`）、准备上架文件（`stage`）、生成网站（`build`），中文在根目录，英文在 `en/` 下。
+- `tools/hub.py`：检查（`check`）、准备上架文件（`stage`）、生成网站（`build`），中文在根目录，英文在 `en/` 下。加入官方模板用 `official`：`python -B tools/hub.py official --plugin 插件目录 文件.gil …`，每个文件一项，放进 `assets/official-编号/`。
 - `tools/test_hub.py`：离线测试，需要插件源码目录：`HUB_PLUGIN=插件目录 python -B tools/test_hub.py`。
 - 检查和准备上架的任务只有读权限；有写权限的任务只提交已经准备好的文件，不运行分享的内容。
 

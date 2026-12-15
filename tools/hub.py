@@ -35,6 +35,7 @@ MAX_IMAGES = 4
 ZIP_URL = re.compile(r'https://github\.com/user-attachments/files/\d+/[^\s)\]"\'<>]+?\.zip', re.I)
 IMAGE_URL = re.compile(r'https://github\.com/user-attachments/assets/[0-9a-f-]{36}', re.I)
 MARKER = 'hub-report'
+OFFICIAL = 'official-'               # assets/official-<n>/: official templates added by a maintainer, not shared through issues
 
 
 class Refused(Exception):
@@ -144,11 +145,14 @@ def run_plugin(plugin, python, command, path):
     plugin, path = Path(plugin).resolve(), Path(path).resolve()   # the plugin runs in its own folder
     result = subprocess.run([python, '-B', str(plugin / 'scripts/qianxing.py'), 'native', command, str(path)],
                             capture_output=True, text=True, timeout=300, cwd=plugin)
-    if result.returncode == 0:
+    # audit exits 2 when it finds issues but still prints its full report; that is a result, not a crash
+    if result.returncode in (0, 2):
         try:
-            return json.loads(result.stdout), None
+            report = json.loads(result.stdout)
         except json.JSONDecodeError:
-            pass
+            report = None
+        if isinstance(report, dict) and (result.returncode == 0 or report.get('status') == 'failed'):
+            return report, None
     lines = [l.strip() for l in (result.stderr or result.stdout or '').splitlines() if l.strip()]
     return None, (lines[-1] if lines else f'exit {result.returncode}')[:300].replace(str(path.parent), '')
 
@@ -308,6 +312,41 @@ def stage(body, login, number, reviewed_sha, plugin, python, out):
     return meta
 
 
+def add_official(paths, plugin, python, root=ROOT):
+    """Add official level templates from local files as assets/official-<n>/, one item per file, in the given order."""
+    assets = Path(root) / 'assets'
+    taken = [int(p.name[len(OFFICIAL):]) for p in assets.glob(OFFICIAL + '*') if p.name[len(OFFICIAL):].isdigit()]
+    number = max(taken, default=0)
+    work = assets.parent / '.work'
+    added = []
+    for path in map(Path, paths):
+        if path.suffix.lower() not in NATIVE:
+            raise Refused(f'{path.name} 不是 .gil 或 .gia')
+        number += 1
+        key = f'{OFFICIAL}{number}'
+        work.mkdir(parents=True, exist_ok=True)
+        row = inspect_native(plugin, python, path.name, path.read_bytes(), work)
+        row.pop('reason', None)
+        item = assets / key
+        item.mkdir(parents=True)
+        shutil.copyfile(path, item / path.name)
+        meta = {
+            'id': key, 'category': 'official', 'name': path.stem,
+            'kind': 'GIL 关卡' if path.suffix.lower() == '.gil' else 'GIA 节点图或资源', 'version': '',
+            'description': T['zh']['official_desc'].format(path.stem), 'usage': '', 'author': T['zh']['official_author'],
+            'login': '', 'issue': '', 'published': datetime.now(timezone.utc).strftime('%Y-%m-%d'),
+            'files': [{**row, 'path': f'assets/{key}/{path.name}'}], 'screenshots': [], 'verified': 'checked',
+        }
+        (item / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        added.append(meta)
+    shutil.rmtree(work, ignore_errors=True)
+    return added
+
+
+def official(meta):
+    return meta.get('category') == 'official'
+
+
 def reviewed_digest(comments):
     """The zip digest from the newest check comment written by the workflow bot."""
     for c in reversed(comments):
@@ -366,6 +405,7 @@ h2{font-size:26px;line-height:1.3;margin:44px 0 14px;text-wrap:balance}
 .card .in{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}.card b{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
 .meta{color:var(--mut);font-size:14px;line-height:1.6}
 .tag{align-self:flex-start;display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:999px;background:light-dark(#e3f7f2,#173a3a);color:var(--acc);white-space:nowrap;margin-top:4px}
+.group+.group{margin-top:8px}.group h2{margin-top:0}.group .lead{margin:-6px 0 18px;color:var(--mut);font-size:15px}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;color:var(--mut)}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:20px 0}
 .shots img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
@@ -403,13 +443,15 @@ JS = '''
     nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
   });
 })();
-// 首页按类型筛选。
+// 首页按类型或类别筛选，筛完没剩作品的类别整栏收起。
 (function () {
   var bs = [].slice.call(document.querySelectorAll('.filters button'));
   bs.forEach(function (b) {
     b.addEventListener('click', function () {
       bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      document.querySelectorAll('.card').forEach(function (c) { c.hidden = !!b.dataset.k && c.dataset.kind !== b.dataset.k; });
+      var k = b.dataset.k;
+      document.querySelectorAll('.card').forEach(function (c) { c.hidden = !!k && c.dataset.kind !== k && c.dataset.cat !== k; });
+      document.querySelectorAll('.group').forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
     });
   });
 })();
@@ -511,7 +553,7 @@ T = {
         index_desc='千星奇域开发者分享的关卡、资产和节点图，可以下载导入编辑器，或交给 AI 参考。', share_btn='分享 GIL、GIA', share_sub='帮插件改进，也帮其他创作者',
         share_h1='分享你的作品', share_title='分享作品',
         share_lead='分享的作品会公开在资产中心，其他开发者可以下载、使用和修改。分享需要一个 GitHub 账号。',
-        share_desc='把你的千星奇域关卡或节点图分享到资产中心。',
+        share_desc='把你的千星奇域关卡、资产和节点图（GIL、GIA文件）分享到资产中心。',
         share_steps=('在下面填好信息，点「去上传」，会打开 GitHub 的分享表单并自动填好。',
                      '把 GIL 或 GIA 打成 .zip，拖进表单，提交。GitHub 只收压缩包，上架后资产中心会直接放出 .gil、.gia。',
                      '提交后会自动检查文件，维护者看过后就会上架。上架前可以随时编辑或关闭。'),
@@ -519,7 +561,10 @@ T = {
         f_name='作品名称', f_kind='类型', f_version='千星版本', f_version_hint='例如 7.2', f_desc='简介',
         f_desc_hint='这是什么玩法、有什么特别的地方', f_usage='用法', f_usage_hint='例如：把节点图挂到玩家实体上',
         f_author='署名', f_author_note='不填就用 GitHub 用户名', optional='可选', go='去上传',
-        direct='也可以直接<a href="{}">打开分享表单</a>。不想公开、只想帮插件改进的分享方式还在准备中。'),
+        direct='也可以直接<a href="{}">打开分享表单</a>。不想公开、只想帮插件改进的分享方式还在准备中。',
+        official_h2='原神官方关卡模板', community_h2='社区作品', official_chip='官方',
+        official_author='原神官方', official_desc='原神官方关卡模板「{}」。',
+        rights='版权归米哈游，千星奇域开发插件和资产中心不拥有版权。'),
     'en': dict(
         checked='Passed automatic check', game_version='Wonderland {}', published='Published {}', download='Download {} ({})', extras='Also included: ',
         unreadable='The plugin cannot read this file yet, so it was not checked', usage='Usage', how='How to use it',
@@ -534,7 +579,7 @@ T = {
         share_btn='Share GIL / GIA', share_sub='Help improve the plugin and other creators',
         share_h1='Share your work', share_title='Share your work',
         share_lead='Shared works are public on the Asset Hub, and other developers can download, use and modify them. You need a GitHub account to share.',
-        share_desc='Share your Miliastra Wonderland level or node graph on the Asset Hub.',
+        share_desc='Share your Miliastra Wonderland levels, assets and node graphs (GIL and GIA files) on the Asset Hub.',
         share_steps=('Fill in the details below and select "Go to upload". The GitHub share form opens with your details filled in.',
                      'Zip your GIL or GIA file, drag the .zip into the form and submit it. GitHub only takes archives; once published, the hub serves the .gil or .gia file itself.',
                      'The files are checked automatically, and a maintainer publishes your work after a look. You can edit or close your post at any time before then.'),
@@ -542,7 +587,10 @@ T = {
         f_name='Title', f_kind='Type', f_version='Miliastra Wonderland version', f_version_hint='For example 7.2', f_desc='Description',
         f_desc_hint='What kind of gameplay it is and what makes it special', f_usage='Usage', f_usage_hint='For example: attach the node graph to the player entity',
         f_author='Credit as', f_author_note='leave empty to use your GitHub username', optional='optional', go='Go to upload',
-        direct='You can also <a href="{}">open the share form</a> directly. A private way to share, only to help improve the plugin, is still in the works.'),
+        direct='You can also <a href="{}">open the share form</a> directly. A private way to share, only to help improve the plugin, is still in the works.',
+        official_h2='Official Genshin Impact level templates', community_h2='Community works', official_chip='Official',
+        official_author='Genshin Impact (official)', official_desc='The official Genshin Impact level template "{}".',
+        rights='Copyright HoYoverse. Neither the Miliastra Wonderland plugin nor the Asset Hub holds any rights.'),
 }
 
 
@@ -554,10 +602,15 @@ def card(meta, lang, depth=0):
     thumb = (f'<img src="{root}assets/{meta["id"]}/{e(meta["screenshots"][0])}" alt="" loading="lazy">'
              if meta['screenshots'] else e(kind))
     version = t['game_version'].format(e(meta['version'])) + ' · ' if meta['version'] else ''
-    return (f'<a class="card" href="{up}item/{meta["id"]}.html" data-kind="{e(meta["kind"])}">'
+    cat = 'official' if official(meta) else 'community'
+    return (f'<a class="card" href="{up}item/{meta["id"]}.html" data-kind="{e(meta["kind"])}" data-cat="{cat}">'
             f'<div class="thumb">{thumb}</div><div class="in"><b>{e(meta["name"])}</b>'
-            f'<span class="meta">{e(kind)} · {version}{e(meta["author"])}</span>'
+            f'<span class="meta">{e(kind)} · {version}{e(author(meta, lang))}</span>'
             f'<span class="tag">{t["checked"]}</span></div></a>')
+
+
+def author(meta, lang):
+    return T[lang]['official_author'] if official(meta) else meta['author']
 
 
 def item_page(meta, lang='zh'):
@@ -587,11 +640,14 @@ def item_page(meta, lang='zh'):
     digests = ''.join(f'<p>{t["sha"]}<code>{e(f["name"])}</code> <code>{e(f["sha256"])}</code></p>' for f in native)
     version = ' · ' + t['game_version'].format(e(meta['version'])) if meta['version'] else ''
     head = ''.join(f'<th>{c}</th>' for c in t['cols'])
+    description = '' if official(meta) else f'<p>{e(meta["description"])}</p>'
+    rights = f'<p class="meta">{t["rights"]}</p>' if official(meta) else ''
+    issue = f'<p>{t["issue"].format(e(meta["issue"]))}</p>' if meta.get('issue') else ''
     body = f'''<main class="page"><div class="w doc">
 {crumbs(lang, 1, e(meta["name"]))}
 <h1>{e(meta["name"])}</h1>
-<p class="meta">{e(kind)}{version} · {e(meta["author"])} · {t["published"].format(e(meta["published"]))}</p>
-<p>{e(meta["description"])}</p>
+<p class="meta">{e(kind)}{version} · {e(author(meta, lang))} · {t["published"].format(e(meta["published"]))}</p>
+{description}{rights}
 <div class="btns">{buttons}</div>{also}
 {f'<div class="shots">{shots}</div>' if shots else ''}
 {usage}
@@ -600,17 +656,26 @@ def item_page(meta, lang='zh'):
 <h2>{t["check"]}</h2>
 <div class="scroll"><table class="files"><thead><tr>{head}</tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<div class="box"><p>{t["note"]}</p>{digests}<p>{t["issue"].format(e(meta["issue"]))}</p></div>
+<div class="box"><p>{t["note"]}</p>{digests}{issue}</div>
 </div></main>'''
-    return page(lang, f'item/{meta["id"]}.html', f'{meta["name"]} · {u["site"]}', body, meta['description'][:120])
+    summary = t['official_desc'].format(meta['name']) if official(meta) else meta['description']
+    return page(lang, f'item/{meta["id"]}.html', f'{meta["name"]} · {u["site"]}', body, summary[:120])
 
 
 def index_page(items, lang='zh'):
     t, u = T[lang], UI[lang]
     kinds = [k for k in KINDS if any(m['kind'] == k for m in items)]
     chips = ''.join(f'<button type="button" data-k="{e(k)}" aria-pressed="false">{e(u["kinds"][k])}</button>' for k in kinds)
-    grid = (f'<div class="cards" id="cards">{"".join(card(m, lang) for m in items)}</div>' if items else
-            f'<div class="empty">{t["empty"]}</div>')
+    shipped = [m for m in items if official(m)]
+    shared = [m for m in items if not official(m)]
+    if shipped:
+        chips = f'<button type="button" data-k="official" aria-pressed="false">{t["official_chip"]}</button>' + chips
+    cards = lambda group: f'<div class="cards">{"".join(card(m, lang) for m in group)}</div>'
+    if shipped:
+        grid = (f'<section class="group"><h2>{t["official_h2"]}</h2><p class="lead">{t["rights"]}</p>{cards(shipped)}</section>'
+                + (f'<section class="group"><h2>{t["community_h2"]}</h2>{cards(shared)}</section>' if shared else ''))
+    else:
+        grid = cards(shared) if shared else f'<div class="empty">{t["empty"]}</div>'
     filters = (f'<div class="filters"><button type="button" data-k="" aria-pressed="true">{t["all"].format(len(items))}</button>{chips}</div>'
                if items else '')
     body = f'''<main class="page"><div class="w"><div class="intro">
@@ -663,7 +728,9 @@ def build(out):
         shutil.copytree(meta_file.parent, out / 'assets' / str(meta['id']))
         for lang in UI:
             (out / UI[lang]['dir'] / 'item' / f'{meta["id"]}.html').write_text(item_page(meta, lang), encoding='utf-8')
-    items.sort(key=lambda m: (m['published'], m['id']), reverse=True)
+    shared = sorted((m for m in items if not official(m)), key=lambda m: (m['published'], m['id']), reverse=True)
+    shipped = sorted((m for m in items if official(m)), key=lambda m: int(m['id'][len(OFFICIAL):]))
+    items = shipped + shared
     for lang in UI:
         (out / UI[lang]['dir'] / 'index.html').write_text(index_page(items, lang), encoding='utf-8')
         (out / UI[lang]['dir'] / 'share.html').write_text(share_page(lang), encoding='utf-8')
@@ -672,6 +739,7 @@ def build(out):
     (out / '.nojekyll').write_text('', encoding='utf-8')
     (out / 'index.json').write_text(json.dumps(
         [{**{k: m[k] for k in ('id', 'name', 'kind', 'version', 'author', 'published')},
+          'category': 'official' if official(m) else 'community',
           'files': [{k: f[k] for k in ('name', 'path', 'size', 'sha256', 'readable') if k in f}
                     for f in m['files'] if not f.get('extra')]} for m in items],
         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -689,7 +757,15 @@ def main(argv=None):
         c.add_argument('--python', default=sys.executable)
         c.add_argument('--out', required=True)
     commands.add_parser('build').add_argument('--out', default=str(ROOT / '_site'))
+    o = commands.add_parser('official', help='维护者在本地加入官方关卡模板，每个文件一项')
+    o.add_argument('--plugin', required=True, help='插件源码目录')
+    o.add_argument('--python', default=sys.executable)
+    o.add_argument('files', nargs='+')
     args = parser.parse_args(argv)
+    if args.command == 'official':
+        for meta in add_official(args.files, str(Path(args.plugin).resolve()), args.python):
+            print(f'added {meta["id"]} {meta["name"]}')
+        return 0
     if args.command == 'build':
         print(f'built {build(args.out)} items into {args.out}')
         return 0
