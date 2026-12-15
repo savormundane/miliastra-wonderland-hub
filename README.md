@@ -4,7 +4,7 @@
 
 ## 分享作品
 
-在[分享页](https://savormundane.github.io/miliastra-wonderland-hub/share.html)填好信息，或直接[打开分享表单](https://github.com/savormundane/miliastra-wonderland-hub/issues/new?template=share.yml)，把 GIL 或 GIA 打成 `.zip` 拖进去提交。需要一个 GitHub 账号。
+在[分享页](https://savormundane.github.io/miliastra-wonderland-hub/share.html)填好信息，或直接[打开分享表单](https://github.com/savormundane/miliastra-wonderland-hub/issues/new?template=share.yml)，把 GIL 或 GIA 打成 `.zip` 拖进去提交。GitHub 的 Issue 不收 `.gil`、`.gia` 附件，所以上传时要先打包；上架后资产中心直接放出 `.gil`、`.gia`，不用再解压。需要一个 GitHub 账号。
 
 分享的作品是**公开**的，其他开发者可以下载、使用和修改。版权归作者。
 
@@ -12,9 +12,13 @@
 
 1. **自动检查。** 提交或编辑分享帖后，Actions 用[千星奇域开发插件](https://github.com/savormundane/miliastra-wonderland-plugin)的只读工具读取文件，在帖子里回复检查结果：节点图、信号、结构体、脚本挂载的数量，以及结构审计。插件读不出的文件不影响上架，详情页会注明「未检查」。
 2. **人工审核。** 维护者看过检查结果和文件后，打上「通过」标签。
-3. **上架。** Actions 再检查一次，确认文件和审核时是同一份，然后提交到 `assets/编号/`，更新网站并关闭分享帖。
+3. **上架。** Actions 再检查一次，确认文件和审核时是同一份，然后把压缩包里的 `.gil`、`.gia` 和说明文件解出来，提交到 `assets/编号/`（不保留压缩包），更新网站并关闭分享帖。
 
 编辑分享帖会重新检查，已有的「通过」标签会被撤掉，需要重新审核。
+
+## 批量获取
+
+所有已上架作品的 `.gil`、`.gia` 都直接放在仓库的 `assets/编号/` 下。要一次拿全部，可以克隆这个仓库，或者读网站的 [index.json](https://savormundane.github.io/miliastra-wonderland-hub/index.json)：里面列出每个作品的文件路径、大小和 SHA-256，把路径接在网站地址后面就能下载。
 
 ## 标签
 

@@ -4,7 +4,7 @@ Miliastra Wonderland levels (GIL) and node graphs (GIA) shared by developers. Br
 
 ## Share your work
 
-Fill in the details on the [share page](https://savormundane.github.io/miliastra-wonderland-hub/en/share.html), or [open the share form](https://github.com/savormundane/miliastra-wonderland-hub/issues/new?template=share.yml) directly, then drag your GIL or GIA file in as a `.zip` and submit it. You need a GitHub account. The form is in Chinese; the share page fills it in for you.
+Fill in the details on the [share page](https://savormundane.github.io/miliastra-wonderland-hub/en/share.html), or [open the share form](https://github.com/savormundane/miliastra-wonderland-hub/issues/new?template=share.yml) directly, then drag your GIL or GIA file in as a `.zip` and submit it. GitHub issues do not accept `.gil` or `.gia` attachments, so the upload has to be zipped; once published, the hub serves the `.gil` or `.gia` file itself, with nothing to unzip. You need a GitHub account. The form is in Chinese; the share page fills it in for you.
 
 Shared works are **public**: other developers can download, use and modify them. The author keeps the copyright.
 
@@ -12,9 +12,13 @@ Shared works are **public**: other developers can download, use and modify them.
 
 1. **Automatic check.** When a share post is opened or edited, Actions reads the files with the read-only tools of the [Miliastra Wonderland plugin](https://github.com/savormundane/miliastra-wonderland-plugin) and replies with the result: the number of node graphs, signals, structs and script mounts, plus a structure audit. A file the plugin cannot read does not block publishing; its page says it was not checked.
 2. **Review.** A maintainer looks at the result and the files, then adds the 「通过」 (approved) label.
-3. **Publishing.** Actions checks again that the files are the same ones that were reviewed, commits them to `assets/<number>/`, updates the site and closes the post.
+3. **Publishing.** Actions checks again that the files are the same ones that were reviewed, unpacks the `.gil`, `.gia` and note files from the zip, commits them to `assets/<number>/` (the zip itself is not kept), updates the site and closes the post.
 
 Editing a share post runs the check again and removes an existing 「通过」 label, so the work needs another review.
+
+## Getting everything at once
+
+Every published `.gil` and `.gia` file sits directly under `assets/<number>/` in this repository. To fetch them all, clone the repository or read the site's [index.json](https://savormundane.github.io/miliastra-wonderland-hub/index.json): it lists each work's file paths, sizes and SHA-256 digests, and each path appended to the site address is a download link.
 
 ## Labels
 
