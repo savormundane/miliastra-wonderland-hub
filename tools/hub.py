@@ -387,7 +387,7 @@ form .btn{margin-top:22px}
 footer{background:var(--navy);color:#c4c8e3;font-size:14px;padding:28px 0}
 footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:baseline}
 footer .cols{display:flex;flex-wrap:wrap;gap:10px 28px}footer nav{display:flex;flex-wrap:wrap;gap:4px 8px;color:#7d84b0}footer a{color:#fff}
-@media(max-width:700px){.nav .w{column-gap:8px;padding:0 16px}.nav .brand{font-size:15px;gap:8px}.nav img{width:26px;height:26px}.tools{gap:4px}.tools a,.tools button{min-width:32px;padding:0 6px}.tools{order:1}.js .tools .menu{display:inline-flex}.links{order:2;flex-basis:100%;flex-direction:column;gap:0;padding:0 0 10px;overflow:visible}.js .links{display:none}.js .nav.open .links{display:flex}.links a{font-size:15px;padding:11px 2px;border-bottom:0;border-top:1px solid #2b3360}.links a[aria-current]{color:var(--gold)}.hero{padding:32px 0 40px}.hero .btns{display:grid;grid-template-columns:minmax(0,1fr)}.hero .btn{justify-content:center;text-align:center}main{padding:28px 0 56px}h2{font-size:23px}th,td{padding:10px 12px}.box{padding:14px 16px}form .btn{width:100%;justify-content:center}.files thead{display:none}.files tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px;border-bottom:1px solid var(--line)}.files tr:last-child{border-bottom:0}.files td{border:0;padding:3px 0;min-width:0}.files td:first-child,.files td.na{grid-column:1/-1}.files td[data-label]::before{content:attr(data-label) ' ';color:var(--mut);font-size:14px}}
+@media(max-width:700px){.nav .w{column-gap:8px;padding:0 16px}.nav .brand{font-size:15px;gap:8px}.nav img{width:26px;height:26px}.tools{gap:4px}.tools a,.tools button{min-width:32px;padding:0 6px}.tools{order:1}.js .tools .menu{display:inline-flex}.links{order:2;flex:0 0 calc(100% + 32px);gap:16px;margin:0 -16px;padding:0 16px;border-top:1px solid #2b3360}.links a{flex:none;font-size:14.5px;padding:10px 0 8px}.links.fade{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.js .links .gh{display:none}.js .nav.open .links{flex-direction:column;gap:0;overflow:visible;padding-bottom:10px;-webkit-mask-image:none;mask-image:none}.js .nav.open .links a{padding:11px 2px;border-bottom:0;border-top:1px solid #2b3360}.js .nav.open .links a:first-child{border-top:0}.js .nav.open .links .gh{display:block}.js .nav.open .links a[aria-current]{color:var(--gold)}.hero{padding:32px 0 40px}.hero .btns{display:grid;grid-template-columns:minmax(0,1fr)}.hero .btn{justify-content:center;text-align:center}main{padding:28px 0 56px}h2{font-size:23px}th,td{padding:10px 12px}.box{padding:14px 16px}form .btn{width:100%;justify-content:center}.files thead{display:none}.files tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px;border-bottom:1px solid var(--line)}.files tr:last-child{border-bottom:0}.files td{border:0;padding:3px 0;min-width:0}.files td:first-child,.files td.na{grid-column:1/-1}.files td[data-label]::before{content:attr(data-label) ' ';color:var(--mut);font-size:14px}}
 @media(max-width:420px){.bx{display:none}}
 @media(max-width:340px){.nav .brand img{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -402,6 +402,19 @@ JS = '''
     var open = !nav.classList.contains('open');
     nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
   });
+})();
+// 手机上导航排成顶栏下面的一行，放不下时可以横着滑：先把当前页滑进视野，右边还有内容时淡出提示。
+(function () {
+  var l = document.getElementById('nav-links');
+  if (!l) return;
+  function edge() { l.classList.toggle('fade', l.scrollLeft + l.clientWidth < l.scrollWidth - 4); }
+  var c = l.querySelector('[aria-current]');
+  if (c) {
+    var a = c.getBoundingClientRect(), b = l.getBoundingClientRect();
+    if (a.right > b.right) l.scrollLeft += a.right - b.right + 16;
+  }
+  l.addEventListener('scroll', edge, {passive: true});
+  window.addEventListener('resize', edge); edge();
 })();
 // 深色和浅色切换，和插件网站共用同一个记录。默认跟随系统；没有脚本时按钮不显示。
 (function () {
@@ -501,7 +514,7 @@ def page(lang, path, title, body, description='', current=True):
 <meta name="theme-color" content="#181D46">
 <link rel="icon" href="{PLUGIN_SITE}img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css"></head><body>
-<header class="nav"><div class="w"><a class="brand" href="{plugin}"><img src="{PLUGIN_SITE}img/icon.svg" alt="" width="30" height="30"><span>{u['brand']}</span></a><nav class="links" id="nav-links" aria-label="{u['nav_label']}">{nav}<a href="{home}"{mark}>{u['hub']}</a><a href="{PLUGIN_GH}">GitHub</a></nav><div class="tools"><a class="lang" href="{switch}" hreflang="{u['switch_lang']}" lang="{u['switch_lang']}" title="{u['switch_name']}" aria-label="{u['switch_name']}">{u['switch']}</a><button class="theme" type="button" hidden aria-label="{u['theme']}" title="{u['theme']}">{THEME_ICONS}</button><button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{u['menu']}" title="{u['menu']}">{MENU_ICON}</button></div></div></header>
+<header class="nav"><div class="w"><a class="brand" href="{plugin}"><img src="{PLUGIN_SITE}img/icon.svg" alt="" width="30" height="30"><span>{u['brand']}</span></a><nav class="links" id="nav-links" aria-label="{u['nav_label']}">{nav}<a href="{home}"{mark}>{u['hub']}</a><a class="gh" href="{PLUGIN_GH}">GitHub</a></nav><div class="tools"><a class="lang" href="{switch}" hreflang="{u['switch_lang']}" lang="{u['switch_lang']}" title="{u['switch_name']}" aria-label="{u['switch_name']}">{u['switch']}</a><button class="theme" type="button" hidden aria-label="{u['theme']}" title="{u['theme']}">{THEME_ICONS}</button><button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{u['menu']}" title="{u['menu']}">{MENU_ICON}</button></div></div></header>
 {body}
 <footer><div class="w"><span>{u['footer']}</span><div class="cols"><nav aria-label="{fh[0]}"><a href="{home}">{fh[1]}</a> · <a href="{home}share.html">{fh[2]}</a> · <a href="https://github.com/{REPO}">{fh[3]}</a></nav><nav aria-label="{fp[0]}"><a href="{plugin}">{fp[1]}</a> · <a href="{plugin}install.html">{fp[2]}</a> · <a href="{plugin}tutorials/">{fp[3]}</a></nav></div></div></footer>
 <script src="{up}site.js" defer></script>
