@@ -89,7 +89,22 @@ class HubTests(unittest.TestCase):
         report = self.run_check(body(类型='GIA 节点图或资源'))
         self.assertEqual(report['status'], 'ok')
         self.assertFalse(report['files'][0]['readable'])
+        self.assertTrue(report['files'][0]['reason'])
+        self.assertNotIn(str(self.tmp), report['files'][0]['reason'])
         self.assertIn('插件暂时读不出', hub.comment(report))
+
+    def test_command_line_with_relative_folders_like_the_workflow(self):
+        # check.yml passes --plugin plugin --out out; the plugin runs in its own folder, so both must be resolved.
+        (self.tmp / 'plugin').symlink_to(PLUGIN, target_is_directory=True)
+        cwd = os.getcwd()
+        os.chdir(self.tmp)
+        self.addCleanup(os.chdir, cwd)
+        with patch.object(hub, 'download', self.fake), patch.dict(os.environ, {'ISSUE_BODY': body(), 'ISSUE_USER': 'x'}):
+            self.assertEqual(hub.main(['check', '--plugin', 'plugin', '--out', 'out']), 0)
+        report = json.loads((self.tmp / 'out/report.json').read_text(encoding='utf-8'))
+        level = next(f for f in report['files'] if f['name'] == 'level.gil')
+        self.assertTrue(level['readable'], level)
+        self.assertEqual(level['audit']['status'], 'passed')
 
     def test_only_a_bot_comment_counts_as_review(self):
         forged = '<!-- hub-report {"status": "ok", "zip_sha256": "abc"} -->'
@@ -103,7 +118,11 @@ class HubTests(unittest.TestCase):
             meta = hub.stage(body(), 'someone', 7, report['zip']['sha256'], PLUGIN, sys.executable, self.tmp / 'b')
         self.assertEqual(meta['screenshots'], ['shot1.png'])
         item = self.tmp / 'b/assets/7'
-        self.assertEqual(sorted(p.name for p in item.iterdir()), ['7.zip', 'meta.json', 'shot1.png'])
+        # The hub keeps the .gil itself (and the extra text), never the uploaded zip.
+        self.assertEqual(sorted(p.name for p in item.iterdir()), ['level.gil', 'meta.json', 'shot1.png', '说明.txt'])
+        self.assertEqual((item / 'level.gil').read_bytes(), SAMPLE.read_bytes())
+        self.assertEqual(meta['upload_sha256'], report['zip']['sha256'])
+        self.assertEqual(next(f for f in meta['files'] if f['name'] == 'level.gil')['path'], 'assets/7/level.gil')
         hostile = json.loads((item / 'meta.json').read_text(encoding='utf-8'))
         hostile['name'] = '<script>alert(1)</script>'
         (item / 'meta.json').write_text(json.dumps(hostile, ensure_ascii=False), encoding='utf-8')
@@ -113,8 +132,11 @@ class HubTests(unittest.TestCase):
             page = (self.tmp / f'site/{lang}item/7.html').read_text(encoding='utf-8')
             self.assertNotIn('<script>alert', page)
             self.assertIn('&lt;script&gt;', (self.tmp / f'site/{lang}index.html').read_text(encoding='utf-8'))
-        self.assertIn('href="../../assets/7/7.zip"', (self.tmp / 'site/en/item/7.html').read_text(encoding='utf-8'))
-        self.assertTrue((self.tmp / 'site/assets/7/7.zip').is_file())
+        self.assertIn('href="../../assets/7/level.gil"', (self.tmp / 'site/en/item/7.html').read_text(encoding='utf-8'))
+        self.assertIn('href="../assets/7/level.gil"', (self.tmp / 'site/item/7.html').read_text(encoding='utf-8'))
+        self.assertTrue((self.tmp / 'site/assets/7/level.gil').is_file())
+        listed = json.loads((self.tmp / 'site/index.json').read_text(encoding='utf-8'))
+        self.assertEqual([f['path'] for f in listed[0]['files']], ['assets/7/level.gil'])
 
     def test_empty_hub_builds(self):
         with patch.object(hub, 'ROOT', self.tmp):

@@ -140,21 +140,26 @@ def safe_members(data):
 
 
 def run_plugin(plugin, python, command, path):
-    result = subprocess.run([python, '-B', str(Path(plugin) / 'scripts/qianxing.py'), 'native', command, str(path)],
+    """Run one read-only plugin command. Returns (report or None, short reason when it failed)."""
+    plugin, path = Path(plugin).resolve(), Path(path).resolve()   # the plugin runs in its own folder
+    result = subprocess.run([python, '-B', str(plugin / 'scripts/qianxing.py'), 'native', command, str(path)],
                             capture_output=True, text=True, timeout=300, cwd=plugin)
-    if result.returncode != 0:
-        return None
-    try:
-        return json.loads(result.stdout)
-    except json.JSONDecodeError:
-        return None
+    if result.returncode == 0:
+        try:
+            return json.loads(result.stdout), None
+        except json.JSONDecodeError:
+            pass
+    lines = [l.strip() for l in (result.stderr or result.stdout or '').splitlines() if l.strip()]
+    return None, (lines[-1] if lines else f'exit {result.returncode}')[:300].replace(str(path.parent), '')
 
 
 def inspect_native(plugin, python, name, content, work):
     path = Path(work) / Path(name).name
     path.write_bytes(content)
     row = {'name': Path(name).name, 'size': len(content), 'sha256': sha(content), 'readable': False}
-    data = run_plugin(plugin, python, 'inspect', path)
+    data, reason = run_plugin(plugin, python, 'inspect', path)
+    if reason:
+        row['reason'] = reason          # report.json only, for maintainers
     if data:
         graphs = data.get('graphs', [])
         row.update({
@@ -167,7 +172,7 @@ def inspect_native(plugin, python, name, content, work):
             'entity_count': len(data.get('entities', [])),
             'mount_count': len(data.get('mounts', [])),
         })
-    audit = run_plugin(plugin, python, 'audit', path)
+    audit, _ = run_plugin(plugin, python, 'audit', path)
     if audit:
         largest = (audit.get('limits', {}).get('graph_nodes') or {})
         top = max((g.get('effective_nodes', 0) for g in largest.get('largest', []) if isinstance(g, dict)), default=0)
@@ -278,8 +283,9 @@ def stage(body, login, number, reviewed_sha, plugin, python, out):
     data = download(submission['zip_url'], MAX_ZIP)
     if sha(data) != reviewed_sha:
         raise Refused('下载到的压缩包和检查时不一致。')
-    archive = f'{number}.zip'
-    (item / archive).write_bytes(data)
+    # 只放解出来的文件，不留压缩包：网站和仓库里直接是 .gil / .gia，方便下载和批量读取。
+    for name, content in safe_members(data):
+        (item / Path(name).name).write_bytes(content)
     shots = []
     for index, url in enumerate(submission['images'], 1):
         try:
@@ -295,8 +301,8 @@ def stage(body, login, number, reviewed_sha, plugin, python, out):
         'description': submission['description'], 'usage': submission['usage'], 'author': submission['author'],
         'login': login, 'issue': f'https://github.com/{REPO}/issues/{number}',
         'published': datetime.now(timezone.utc).strftime('%Y-%m-%d'),
-        'archive': archive, 'archive_sha256': reviewed_sha, 'archive_size': len(data),
-        'files': report['files'], 'screenshots': shots, 'verified': 'checked',
+        'upload_sha256': reviewed_sha,
+        'files': [{**f, 'path': f'assets/{number}/{f["name"]}'} for f in report['files']], 'screenshots': shots, 'verified': 'checked',
     }
     (item / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return meta
@@ -517,12 +523,12 @@ def crumbs(lang, depth, last):
 
 T = {
     'zh': dict(
-        checked='自动检查通过', game_version='千星 {}', published='{} 上架', download='下载（{}）',
+        checked='自动检查通过', game_version='千星 {}', published='{} 上架', download='下载 {}（{}）', extras='附带文件：',
         unreadable='插件暂时读不出，未检查', usage='用法', how='怎么用',
-        how_text='解压后把 GIL 或 GIA 导入千星编辑器。装了<a href="{plugin}">千星奇域开发插件</a>的话，也可以把文件放进工程目录，对 AI 说「参考这个关卡做……」或「检查一下这个节点图」。',
+        how_text='下载后把 GIL 或 GIA 导入千星编辑器。装了<a href="{plugin}">千星奇域开发插件</a>的话，也可以把文件放进工程目录，对 AI 说「参考这个关卡做……」或「检查一下这个节点图」。',
         check='自动检查', cols=('文件', '节点图', '信号', '结构体', '脚本挂载'),
         note='「自动检查通过」只说明插件读得出文件、结构正常，没有在千星里试玩过。使用前请在编辑器里确认。',
-        sha='压缩包 SHA-256：', issue='有问题可以到<a href="{}">原始分享帖</a>留言。', shot='{} 截图 {}',
+        sha='SHA-256：', issue='有问题可以到<a href="{}">原始分享帖</a>留言。', shot='{} 截图 {}',
         all='全部 {}', empty='还没有作品。第一个分享的人会出现在这里。',
         index_title='千星奇域资产中心', eyebrow='资产中心',
         index_lead='开发者分享的关卡和节点图。下载后导入千星编辑器，或者交给装了插件的 AI 参考和改造。',
@@ -531,7 +537,7 @@ T = {
         share_lead='分享的作品会公开在资产中心，其他开发者可以下载、使用和修改。分享需要一个 GitHub 账号。',
         share_desc='把你的千星奇域关卡或节点图分享到资产中心。',
         share_steps=('在下面填好信息，点「去上传」，会打开 GitHub 的分享表单并自动填好。',
-                     '把 GIL 或 GIA 打成 .zip，拖进表单，提交。',
+                     '把 GIL 或 GIA 打成 .zip，拖进表单，提交。GitHub 只收压缩包，上架后资产中心会直接放出 .gil、.gia。',
                      '提交后会自动检查文件，维护者看过后就会上架。上架前可以随时编辑或关闭。'),
         steps_title='三步分享：', form_note='',
         f_name='作品名称', f_kind='类型', f_version='千星版本', f_version_hint='例如 7.2', f_desc='简介',
@@ -539,12 +545,12 @@ T = {
         f_author='署名', f_author_note='不填就用 GitHub 用户名', optional='可选', go='去上传',
         direct='也可以直接<a href="{}">打开分享表单</a>。不想公开、只想帮插件改进的分享方式还在准备中。'),
     'en': dict(
-        checked='Passed automatic check', game_version='Wonderland {}', published='Published {}', download='Download ({})',
+        checked='Passed automatic check', game_version='Wonderland {}', published='Published {}', download='Download {} ({})', extras='Also included: ',
         unreadable='The plugin cannot read this file yet, so it was not checked', usage='Usage', how='How to use it',
-        how_text='Unzip it and import the GIL or GIA file into the Miliastra Wonderland editor. If you have the <a href="{plugin}">Miliastra Wonderland plugin</a>, you can also put the file in your project folder and ask the AI to "build something based on this level" or "check this node graph".',
+        how_text='Download the GIL or GIA file and import it into the Miliastra Wonderland editor. If you have the <a href="{plugin}">Miliastra Wonderland plugin</a>, you can also put the file in your project folder and ask the AI to "build something based on this level" or "check this node graph".',
         check='Automatic check', cols=('File', 'Node graphs', 'Signals', 'Structs', 'Script mounts'),
         note='"Passed automatic check" only means the plugin can read the file and its structure looks right. Nobody has played it in the game. Check it in the editor before you use it.',
-        sha='Archive SHA-256: ', issue='Questions or problems? Comment on the <a href="{}">original share post</a>.', shot='{} screenshot {}',
+        sha='SHA-256: ', issue='Questions or problems? Comment on the <a href="{}">original share post</a>.', shot='{} screenshot {}',
         all='All {}', empty='Nothing here yet. The first person to share will show up here.',
         index_title='Miliastra Wonderland Asset Hub', eyebrow='Asset Hub',
         index_lead='Levels and node graphs shared by developers. Download them into the Miliastra Wonderland editor, or give them to an AI with the plugin to learn from and adapt.',
@@ -554,7 +560,7 @@ T = {
         share_lead='Shared works are public on the Asset Hub, and other developers can download, use and modify them. You need a GitHub account to share.',
         share_desc='Share your Miliastra Wonderland level or node graph on the Asset Hub.',
         share_steps=('Fill in the details below and select "Go to upload". The GitHub share form opens with your details filled in.',
-                     'Zip your GIL or GIA file, drag the .zip into the form and submit it.',
+                     'Zip your GIL or GIA file, drag the .zip into the form and submit it. GitHub only takes archives; once published, the hub serves the .gil or .gia file itself.',
                      'The files are checked automatically, and a maintainer publishes your work after a look. You can edit or close your post at any time before then.'),
         steps_title='Three steps:', form_note='The GitHub form is in Chinese. The details you enter here fill it in for you, in any language.',
         f_name='Title', f_kind='Type', f_version='Miliastra Wonderland version', f_version_hint='For example 7.2', f_desc='Description',
@@ -595,6 +601,14 @@ def item_page(meta, lang='zh'):
         rows.append(f'<tr><td><code>{e(f["name"])}</code></td>'
                     + ''.join(f'<td data-label="{c}">{n}</td>' for c, n in zip(t['cols'][1:], counts)) + '</tr>')
     usage = f'<h2>{t["usage"]}</h2><p>{e(meta["usage"])}</p>' if meta['usage'] else ''
+    native = [f for f in meta['files'] if not f.get('extra')]
+    buttons = ''.join(f'<a class="btn" href="{root}{e(f["path"])}" download>{t["download"].format(e(f["name"]), mb(f["size"]))}</a>'
+                      for f in native)
+    extras = [f for f in meta['files'] if f.get('extra')]
+    sep = '、' if lang == 'zh' else ', '
+    also = (f'<p class="meta">{t["extras"]}' + sep.join(f'<a href="{root}{e(f["path"])}">{e(f["name"])}</a>' for f in extras)
+            + '</p>' if extras else '')
+    digests = ''.join(f'<p>{t["sha"]}<code>{e(f["name"])}</code> <code>{e(f["sha256"])}</code></p>' for f in native)
     version = ' · ' + t['game_version'].format(e(meta['version'])) if meta['version'] else ''
     head = ''.join(f'<th>{c}</th>' for c in t['cols'])
     body = f'''<main class="page"><div class="w doc">
@@ -602,7 +616,7 @@ def item_page(meta, lang='zh'):
 <h1>{e(meta["name"])}</h1>
 <p class="meta">{e(kind)}{version} · {e(meta["author"])} · {t["published"].format(e(meta["published"]))}</p>
 <p>{e(meta["description"])}</p>
-<div class="btns"><a class="btn" href="{root}assets/{meta["id"]}/{e(meta["archive"])}">{t["download"].format(mb(meta["archive_size"]))}</a></div>
+<div class="btns">{buttons}</div>{also}
 {f'<div class="shots">{shots}</div>' if shots else ''}
 {usage}
 <h2>{t["how"]}</h2>
@@ -610,7 +624,7 @@ def item_page(meta, lang='zh'):
 <h2>{t["check"]}</h2>
 <div class="scroll"><table class="files"><thead><tr>{head}</tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<div class="box"><p>{t["note"]}</p><p>{t["sha"]}<code>{e(meta["archive_sha256"])}</code></p><p>{t["issue"].format(e(meta["issue"]))}</p></div>
+<div class="box"><p>{t["note"]}</p>{digests}<p>{t["issue"].format(e(meta["issue"]))}</p></div>
 </div></main>'''
     return page(lang, f'item/{meta["id"]}.html', f'{meta["name"]} · {u["site"]}', body, meta['description'][:120])
 
@@ -680,7 +694,9 @@ def build(out):
     (out / 'site.js').write_text(JS.strip() + '\n', encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     (out / 'index.json').write_text(json.dumps(
-        [{k: m[k] for k in ('id', 'name', 'kind', 'version', 'author', 'published', 'archive_sha256')} for m in items],
+        [{**{k: m[k] for k in ('id', 'name', 'kind', 'version', 'author', 'published')},
+          'files': [{k: f[k] for k in ('name', 'path', 'size', 'sha256', 'readable') if k in f}
+                    for f in m['files'] if not f.get('extra')]} for m in items],
         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return len(items)
 
@@ -701,7 +717,8 @@ def main(argv=None):
         print(f'built {build(args.out)} items into {args.out}')
         return 0
     body, login = os.environ.get('ISSUE_BODY', ''), os.environ.get('ISSUE_USER', '')
-    out = Path(args.out)
+    args.plugin = str(Path(args.plugin).resolve())
+    out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     if args.command == 'check':
         report = check(body, login, args.plugin, args.python, out / '.work')
