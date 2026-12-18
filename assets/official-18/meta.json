@@ -1,0 +1,175 @@
+{
+  "id": "official-18",
+  "category": "official",
+  "name": "据点防卫•奇术阵线",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「据点防卫•奇术阵线」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-18",
+  "files": [
+    {
+      "name": "据点防卫•奇术阵线.gil",
+      "size": 624711,
+      "sha256": "46de725ea830ba61fc537385719b11380f69dd7e8df4dc068b1af879b6ab7b83",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "【击倒区域】击倒单位",
+          "nodes": 9
+        },
+        {
+          "name": "【通用】沿路径移动",
+          "nodes": 3
+        },
+        {
+          "name": "【角色】初始化",
+          "nodes": 11
+        },
+        {
+          "name": "【奇术机关底座】建造过滤器",
+          "nodes": 7
+        },
+        {
+          "name": "【奇术机关底座】拆除过滤器",
+          "nodes": 4
+        },
+        {
+          "name": "【奇术机关底座】机关交互",
+          "nodes": 50
+        },
+        {
+          "name": "【玩家】机关建造",
+          "nodes": 46
+        },
+        {
+          "name": "【奇术机关通用】初始化",
+          "nodes": 31
+        },
+        {
+          "name": "【远程机关通用】攻击",
+          "nodes": 18
+        },
+        {
+          "name": "【近战机关通用】攻击",
+          "nodes": 8
+        },
+        {
+          "name": "通用状态决策",
+          "nodes": 2
+        },
+        {
+          "name": "【通用投射物】命中检测",
+          "nodes": 16
+        },
+        {
+          "name": "【造物通用】初始化",
+          "nodes": 4
+        },
+        {
+          "name": "【关卡实体】流程控制",
+          "nodes": 77
+        },
+        {
+          "name": "【关卡实体】敌人刷新",
+          "nodes": 54
+        },
+        {
+          "name": "【回收机关】增加收集量",
+          "nodes": 10
+        },
+        {
+          "name": "【终点】造物通过",
+          "nodes": 21
+        },
+        {
+          "name": "【玩家】机关升级",
+          "nodes": 36
+        },
+        {
+          "name": "【玩家】通用监听",
+          "nodes": 16
+        },
+        {
+          "name": "【关卡实体】机关升级效果",
+          "nodes": 30
+        },
+        {
+          "name": "【诡雷机关】爆炸",
+          "nodes": 19
+        },
+        {
+          "name": "【丘丘霜铠王】护罩",
+          "nodes": 6
+        },
+        {
+          "name": "丘丘霜铠王状态决策",
+          "nodes": 2
+        },
+        {
+          "name": "【丘丘霜铠王】特殊技能",
+          "nodes": 6
+        },
+        {
+          "name": "冰元素护罩状态",
+          "nodes": 16
+        },
+        {
+          "name": "【史莱姆】元素附着",
+          "nodes": 8
+        },
+        {
+          "name": "【丘丘霜铠王】冻结监听",
+          "nodes": 4
+        },
+        {
+          "name": "【遗迹守卫】破坏",
+          "nodes": 20
+        },
+        {
+          "name": "遗迹守卫状态决策",
+          "nodes": 2
+        },
+        {
+          "name": "【遗迹守卫】特殊技能",
+          "nodes": 9
+        },
+        {
+          "name": "【遗迹守卫】机关检测",
+          "nodes": 26
+        },
+        {
+          "name": "【风元素机关】攻击",
+          "nodes": 31
+        },
+        {
+          "name": "雷击",
+          "nodes": 11
+        },
+        {
+          "name": "转向目标",
+          "nodes": 2
+        }
+      ],
+      "graph_count": 34,
+      "composite_count": 5,
+      "signal_count": 1,
+      "structure_count": 2,
+      "entity_count": 187,
+      "mount_count": 116,
+      "audit": {
+        "status": "failed",
+        "issues": 1,
+        "advisories": 1,
+        "largest_graph": 171,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-18/据点防卫•奇术阵线.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

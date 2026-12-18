@@ -1,0 +1,95 @@
+{
+  "id": "official-19",
+  "category": "official",
+  "name": "电玩高手",
+  "kind": "GIL 关卡",
+  "version": "",
+  "description": "原神官方关卡模板「电玩高手」。",
+  "usage": "",
+  "author": "原神官方",
+  "login": "",
+  "issue": "",
+  "published": "2026-12-18",
+  "files": [
+    {
+      "name": "电玩高手.gil",
+      "size": 486783,
+      "sha256": "c5ddec95420fc5cd82a616e9d1bc9ba141d51847448e11a5404f6ee5e3f2f9ac",
+      "readable": true,
+      "graphs": [
+        {
+          "name": "地鼠游戏",
+          "nodes": 12
+        },
+        {
+          "name": "钓鱼游戏",
+          "nodes": 8
+        },
+        {
+          "name": "密码箱",
+          "nodes": 8
+        },
+        {
+          "name": "宝箱",
+          "nodes": 8
+        },
+        {
+          "name": "避障跑酷",
+          "nodes": 8
+        },
+        {
+          "name": "斗团雀",
+          "nodes": 8
+        },
+        {
+          "name": "UFO机",
+          "nodes": 8
+        },
+        {
+          "name": "箭头游戏",
+          "nodes": 8
+        },
+        {
+          "name": "解除禁止移动",
+          "nodes": 6
+        },
+        {
+          "name": "游戏币",
+          "nodes": 14
+        },
+        {
+          "name": "提示",
+          "nodes": 3
+        },
+        {
+          "name": "创建赠与功能",
+          "nodes": 4
+        },
+        {
+          "name": "赠与功能选项卡",
+          "nodes": 13
+        },
+        {
+          "name": "不为自身",
+          "nodes": 6
+        }
+      ],
+      "graph_count": 14,
+      "composite_count": 8,
+      "signal_count": 7,
+      "structure_count": 1,
+      "entity_count": 32,
+      "mount_count": 49,
+      "audit": {
+        "status": "passed",
+        "issues": 0,
+        "advisories": 11,
+        "largest_graph": 19,
+        "graph_limit": 3000
+      },
+      "path": "assets/official-19/电玩高手.gil"
+    }
+  ],
+  "screenshots": [],
+  "verified": "checked"
+}

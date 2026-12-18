@@ -10,7 +10,7 @@ Shared works are **public**: other developers can download, use and modify them.
 
 ## Official templates
 
-The hub has a separate section with 17 official Genshin Impact level templates, stored in `assets/official-<number>/`. Copyright HoYoverse. Neither the Miliastra Wonderland plugin nor the Asset Hub holds any rights. A maintainer adds them directly instead of through the share process below, and they get the same automatic check from the plugin.
+The hub has a separate section with 19 official Genshin Impact level templates, stored in `assets/official-<number>/`. Copyright HoYoverse. Neither the Miliastra Wonderland plugin nor the Asset Hub holds any rights. A maintainer adds them directly instead of through the share process below, and they get the same automatic check from the plugin.
 
 ## How a work gets published
 
