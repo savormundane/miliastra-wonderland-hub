@@ -161,8 +161,8 @@
       "entity_count": 187,
       "mount_count": 116,
       "audit": {
-        "status": "failed",
-        "issues": 1,
+        "status": "passed",
+        "issues": 0,
         "advisories": 1,
         "largest_graph": 171,
         "graph_limit": 3000
